@@ -41,16 +41,17 @@ export const business = [
     faqs: [
       ['What insurance does a business in Kenya actually need?', 'It depends on the business, but most employers need work injury cover (WIBA), and most businesses with premises or stock need property cover. Customer-facing businesses usually need public liability. Professional firms should consider professional indemnity. A short risk review is the quickest way to find your list.'],
       ['Can I put everything on one policy?', 'Some insurers offer combined packages for small and medium businesses, which can be convenient. Larger or more specialised risks often need separate covers. The choice depends on what is available from insurers for your type of business.'],
-      ['I already have insurance. Is a review still useful?', 'Yes. A review compares what you have with what you own and what your contracts require. It looks for gaps, overlaps and values that have gone out of date, ahead of renewal.']
+      ['I already have insurance. Is a review still useful?', 'Yes. A review compares what you have with what you own and what your contracts require. It looks for gaps, overlaps and values that have gone out of date, ahead of renewal.'],
+      ['What should I prepare for a business insurance review?', 'Prepare a list of assets and replacement values, employee and payroll details, business activities, contracts or tender requirements, existing policies, renewal dates and recent claims. The review can then focus on actual exposures rather than guesswork.']
     ],
-    related: ['/sme-insurance-kenya/', '/wiba-insurance-kenya/', '/public-liability-insurance-kenya/', '/professional-indemnity-insurance-kenya/', '/business-property-insurance/fire/', '/insurance-portfolio-review/'],
+    related: ['/sme-insurance-kenya/', '/wiba-insurance-kenya/', '/public-liability-insurance-kenya/', '/professional-indemnity-insurance-kenya/', '/business-property-insurance/fire/', '/insurance-portfolio-review/', '/insurance-by-industry/', '/machinery-breakdown-insurance-kenya/', '/project-bonds-insurance-kenya/', '/corporate-liability-insurance/', '/employee-benefits-insurance/', '/political-violence-terrorism-insurance-kenya/', '/event-liability-insurance-kenya/', '/employment-practices-liability-insurance-kenya/', '/key-person-insurance-kenya/',],
     guides: ['/sme-insurance-kenya/checklist/', '/business-insurance-kenya/renewal-checklist/']
   },
   {
     path: '/sme-insurance-kenya/',
     parent: '/business-insurance-kenya/',
     label: 'SME Insurance',
-    title: 'SME Insurance in Kenya | Cover for Small Businesses | Chestnut',
+    title: 'SME Insurance Kenya | Small Business Cover | Chestnut',
     h1: 'Insurance Solutions for Small and Medium Businesses in Kenya',
     desc: 'Explore insurance for Kenyan SMEs, from property and liability to employee and operational risks. Request tailored advice from Chestnut.',
     lead: 'A small business can be set back by a single bad day: a fire in the stockroom, a customer who slips, an employee injured on the job. SME insurance brings the covers that matter most for a smaller operation into one conversation, sized to your business rather than copied from a large corporate programme.',
@@ -75,17 +76,18 @@ export const business = [
     factors: ['Business type', 'Stock and equipment values', 'Premises and security', 'Employee numbers and payroll', 'Location', 'Claims history'],
     info: ['Business type and trading address', 'Estimated stock and equipment values', 'Number of employees and rough annual payroll', 'Security arrangements (alarm, guards, shutters)', 'Existing cover and renewal date, if any'],
     faqs: [
-      ['Is SME insurance a single product?', 'Usually it is a package or a set of covers arranged together. What is included varies by insurer and by the type of business. We help you list what you need and then approach suitable insurers.'],
-      ['I run a one-person business. Do I still need cover?', 'If you hold stock, serve customers, or work from premises, some cover is usually sensible. If you employ anyone, work injury cover is generally a legal duty. We can help you separate what is required from what is advisable.']
+      ['Is SME insurance a single product?', 'Some insurers offer combined SME packages, while other covers may be arranged separately. We assess the business and recommend a combination based on its risks and what insurers offer.'],
+      ['I run a one-person business. Do I still need cover?', 'If you hold stock, serve customers, or work from premises, some cover is usually sensible. If you employ anyone, work injury cover is generally a legal duty. We can help you separate what is required from what is advisable.'],
+      ['Can I get insurance for a small shop or salon?', 'Yes, depending on the insurer and the risk. We can review your stock, equipment, premises, customer exposure, staff and money-handling arrangements and help identify options to discuss.']
     ],
-    related: ['/business-insurance-kenya/', '/business-property-insurance/fire/', '/public-liability-insurance-kenya/', '/wiba-insurance-kenya/'],
+    related: ['/business-insurance-kenya/', '/business-property-insurance/fire/', '/public-liability-insurance-kenya/', '/wiba-insurance-kenya/',],
     guides: ['/sme-insurance-kenya/checklist/']
   },
   {
     path: '/wiba-insurance-kenya/',
     parent: '/business-insurance-kenya/',
     label: 'WIBA',
-    title: 'WIBA Insurance Kenya | Work Injury Cover for Employers | Chestnut',
+    title: 'WIBA Insurance Kenya | Work Injury Cover | Chestnut',
     h1: 'WIBA Insurance in Kenya',
     desc: 'Arrange WIBA work injury insurance for your employees. Discuss employee categories, payroll and work risks with Chestnut.',
     lead: 'WIBA is work injury benefits insurance. Under Kenya\u2019s Work Injury Benefits Act, employers are responsible for compensating employees who are injured or contract a disease because of their work, and are expected to insure that liability. WIBA cover is how most employers do it.',
@@ -111,8 +113,10 @@ export const business = [
     faqs: [
       ['Is WIBA compulsory in Kenya?', 'The Work Injury Benefits Act places the obligation to compensate on the employer and requires employers to insure that liability. Details and enforcement are set by the law and the relevant authority, so confirm your specific position with an advisor.'],
       ['What is the difference between WIBA and group personal accident?', 'WIBA is built around the statutory compensation framework for work injury. Group personal accident is a contractual benefit that can respond to accidents more broadly, depending on the wording. Many employers use WIBA as the foundation and add other benefits.'],
-      ['Does WIBA cover a staff member hurt outside work?', 'Generally no. WIBA relates to injury or disease arising out of and in the course of employment.']
+      ['Does WIBA cover a staff member hurt outside work?', 'Generally no. WIBA relates to injury or disease arising out of and in the course of employment.'],
+      ['What information is needed to arrange WIBA?', 'Prepare employee numbers, payroll totals, job descriptions or categories, work locations and details of any hazardous or field duties. Accurate workforce information helps the insurer assess the risk.']
     ],
+    guides: ['/wiba-insurance-kenya/guide/'],
     related: ['/employers-liability-insurance-kenya/', '/group-life-insurance-kenya/', '/sme-insurance-kenya/', '/medical-insurance-kenya/group/'],
     guides: ['/wiba-insurance-kenya/guide/']
   },
@@ -155,7 +159,7 @@ export const business = [
     path: '/employers-liability-insurance-kenya/',
     parent: '/business-insurance-kenya/',
     label: 'Employer Liability',
-    title: 'Employer Liability Insurance Kenya | Chestnut Insurance Agency',
+    title: 'Employer Liability Insurance Kenya | Chestnut',
     h1: 'Employer\u2019s Liability Insurance in Kenya',
     desc: 'Understand employer\u2019s liability insurance in Kenya and how it differs from WIBA. Discuss your workforce risks with Chestnut.',
     lead: 'Employer\u2019s liability insurance addresses an employer\u2019s legal liability to employees for injury or illness beyond what the statutory work injury scheme provides, depending on the policy. It is often discussed alongside WIBA because both relate to employees, but they are not the same cover.',
@@ -166,6 +170,7 @@ export const business = [
     factors: ['Nature of work', 'Number of employees', 'Payroll', 'Claims history', 'Safety controls in place'],
     info: ['Business activity and workforce size', 'Payroll', 'Current WIBA policy details', 'Claims history'],
     faqs: [['Do I need employer\u2019s liability as well as WIBA?', 'It depends on your activities and what your WIBA policy includes. A short review of your current wording will show whether a gap exists.']],
+    guides: ['/wiba-insurance-kenya/guide/'],
     related: ['/wiba-insurance-kenya/', '/public-liability-insurance-kenya/', '/group-life-insurance-kenya/'],
     guides: ['/wiba-insurance-kenya/guide/']
   },
@@ -173,7 +178,7 @@ export const business = [
     path: '/professional-indemnity-insurance-kenya/',
     parent: '/business-insurance-kenya/',
     label: 'Professional Indemnity',
-    title: 'Professional Indemnity Insurance Kenya | Chestnut Insurance Agency',
+    title: 'Professional Indemnity Insurance Kenya | Chestnut',
     h1: 'Professional Indemnity Insurance in Kenya',
     desc: 'Protect your professional practice against eligible claims arising from advice or services. Explore PI options and request a quotation.',
     lead: 'Professional indemnity (PI) insurance protects a professional or firm when a client says your advice, design, calculation or service caused them financial loss. Even a well-run practice can face an allegation. PI helps pay for the legal defence and, where the claim is covered, the compensation.',
@@ -199,9 +204,10 @@ export const business = [
     faqs: [
       ['What does claims-made mean?', 'The policy responds to claims first made against you during the policy period, subject to its retroactive date. If you cancel or move cover, ask about run-off or retroactive continuity.'],
       ['Is PI mandatory for my profession?', 'Some professions, regulators or contracts require it, others do not. We can help you check what applies, and you should also confirm with your professional body.'],
-      ['Can one policy cover a whole firm?', 'Often yes. A firm policy can cover the practice and its professionals. The structure depends on the insurer and the size of the firm.']
+      ['Can one policy cover a whole firm?', 'Often yes. A firm policy can cover the practice and its professionals. The structure depends on the insurer and the size of the firm.'],
+      ['What should I disclose when arranging PI?', 'Describe the professional services you actually provide, client types, contracts, turnover, qualifications, subcontracting arrangements, previous claims and any circumstances you already know could lead to a claim. Claims-made cover can have important continuity and reporting conditions.']
     ],
-    related: ['/public-liability-insurance-kenya/', '/directors-officers-insurance-kenya/', '/cyber-insurance-kenya/', '/business-insurance-kenya/'],
+    related: ['/public-liability-insurance-kenya/', '/directors-officers-insurance-kenya/', '/cyber-insurance-kenya/', '/business-insurance-kenya/', '/employment-practices-liability-insurance-kenya/', '/event-liability-insurance-kenya/', '/project-bonds-insurance-kenya/'],
     guides: ['/professional-indemnity-insurance-kenya/guide/', '/insurance-guides/public-liability-vs-professional-indemnity/']
   },
   {
@@ -226,7 +232,7 @@ export const business = [
     path: '/cyber-insurance-kenya/',
     parent: '/business-insurance-kenya/',
     label: 'Cyber Insurance',
-    title: 'Cyber Insurance Kenya | Cover for Kenyan Businesses | Chestnut',
+    title: 'Cyber Insurance Kenya | Business Cover | Chestnut',
     h1: 'Cyber Insurance for Kenyan Businesses',
     desc: 'Learn how cyber insurance responds to data breaches, ransomware and business interruption, and request a cyber risk review.',
     lead: 'Cyber insurance helps a business respond to and recover from a cyber incident such as ransomware, a data breach or a business email compromise. It typically combines money for specialist response with cover for losses and third-party claims. It works best alongside good security habits, not instead of them.',
@@ -244,7 +250,7 @@ export const business = [
     path: '/business-property-insurance/',
     parent: '/business-insurance-kenya/',
     label: 'Property Insurance',
-    title: 'Commercial Property Insurance Kenya | Chestnut Insurance Agency',
+    title: 'Commercial Property Insurance Kenya | Chestnut',
     h1: 'Business Property Insurance in Kenya',
     desc: 'Commercial property insurance for buildings, stock, contents and business interruption. See how fire, burglary and interruption cover fit together.',
     lead: 'Your premises, stock, machinery and fittings are usually your largest assets. Business property insurance brings together the covers that protect them and the income that depends on them: fire and allied perils, burglary, and business interruption.',
@@ -255,7 +261,7 @@ export const business = [
     factors: ['Construction and use of the building', 'Sums insured', 'Fire protection and security', 'Location', 'Claims history'],
     info: ['Property addresses and construction', 'Values of buildings, contents and stock', 'Fire and security arrangements', 'Annual gross profit or revenue for interruption cover'],
     faqs: [['Do I need to insure the building if I rent?', 'Usually the landlord insures the structure, but your lease may say otherwise. You normally insure your own stock, fittings and liability. Check your lease.']],
-    related: ['/business-property-insurance/fire/', '/business-property-insurance/business-interruption/', '/business-property-insurance/burglary/', '/sme-insurance-kenya/'],
+    related: ['/business-property-insurance/fire/', '/business-property-insurance/business-interruption/', '/business-property-insurance/burglary/', '/sme-insurance-kenya/', '/political-violence-terrorism-insurance-kenya/',],
     guides: ['/business-insurance-kenya/renewal-checklist/']
   },
   {
@@ -291,6 +297,7 @@ export const business = [
     factors: ['Annual gross profit', 'Indemnity period', 'Dependency on key suppliers or customers', 'Underlying property cover'],
     info: ['Annual revenue and gross profit', 'Fixed costs', 'Realistic time to restart after a major loss', 'Underlying property insurance'],
     faqs: [['Does business interruption pay if I close because of a flood warning?', 'Usually not unless the policy specifically includes it. Cover generally needs insured physical damage. Check the wording.']],
+    guides: ['/business-insurance-kenya/renewal-checklist/'],
     related: ['/business-property-insurance/fire/', '/business-property-insurance/', '/sme-insurance-kenya/'],
     guides: []
   },
@@ -309,6 +316,7 @@ export const business = [
     factors: ['Stock value', 'Location and security', 'Type of goods', 'Claims history'],
     info: ['Premises description and security', 'Stock and contents values', 'Claims history'],
     faqs: [['Does burglary insurance cover theft by staff?', 'Not normally. Employee dishonesty is addressed by a fidelity guarantee policy.']],
+    guides: ['/business-insurance-kenya/renewal-checklist/'],
     related: ['/business-property-insurance/fire/', '/business-property-insurance/', '/sme-insurance-kenya/'],
     guides: []
   },
@@ -316,7 +324,7 @@ export const business = [
     path: '/marine-insurance-kenya/',
     parent: '/business-insurance-kenya/',
     label: 'Marine Cargo',
-    title: 'Marine Cargo Insurance Kenya | Import and Export Cover | Chestnut',
+    title: 'Marine Cargo Insurance Kenya | Chestnut',
     h1: 'Marine Cargo Insurance in Kenya',
     desc: 'Marine cargo insurance for importers and exporters. Understand shipment versus open cover, certificates and documents.',
     lead: 'Marine cargo insurance protects goods against loss or damage while they move by sea, air or combined transport. For importers and exporters, it also produces the insurance certificate that banks, buyers and authorities may ask for.',
@@ -363,7 +371,7 @@ export const business = [
     factors: ['Project value or equipment value', 'Duration', 'Location and ground conditions', 'Type of equipment', 'Contractor experience'],
     info: ['Project or equipment description', 'Values', 'Duration and location', 'Parties involved'],
     faqs: [['Which engineering cover do I need?', 'A construction project needs contractors all risks. Equipment in use needs breakdown or plant cover. We help you choose by asking what could stop your project or business.']],
-    related: ['/contractors-all-risks-insurance-kenya/', '/contractors-plant-machinery-insurance-kenya/', '/public-liability-insurance-kenya/'],
+    related: ['/contractors-all-risks-insurance-kenya/', '/contractors-plant-machinery-insurance-kenya/', '/public-liability-insurance-kenya/', '/machinery-breakdown-insurance-kenya/',],
     guides: []
   },
   {

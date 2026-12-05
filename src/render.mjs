@@ -1,4 +1,8 @@
 import { site } from './config.mjs';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+
+const cssVersion = createHash('sha256').update(readFileSync('public/styles.css')).digest('hex').slice(0, 12);
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const abs = (p) => site.url + p;
@@ -6,13 +10,11 @@ export const registry = new Map(); // path -> { label, parent }
 
 const nav = [
   ['/', 'Home'],
-  ['/insurance-solutions/', 'Insurance'],
+  ['/motor-insurance-calculator/', 'Motor Calculator'],
+  ['/insurance-solutions/', 'Products'],
   ['/business-insurance-kenya/', 'Business'],
-  ['/personal-insurance/', 'Personal'],
-  ['/insurance-advisory-services/', 'Advisory'],
-  ['/insurance-guides/', 'Resources'],
-  ['/financial-products/', 'Wealth Management'],
-  ['/about/', 'About'],
+  ['/insurance-advisory-services/', 'Services'],
+  ['/insurance-guides/', 'Our Blog'],
   ['/contact-us/', 'Contact']
 ];
 
@@ -21,6 +23,7 @@ export const waLink = (text = 'Hello Chestnut, I would like some insurance advic
   site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}` : '';
 export const telLink = () => (site.phone ? `tel:${site.phone}` : '');
 export const mailLink = () => (site.email ? `mailto:${site.email}` : '');
+export const consultationLink = () => site.calendlyUrl || '/contact-us/';
 
 export function contactButtons(light = false, waText) {
   const cls = light ? 'btn btn-light' : 'btn btn-ghost';
@@ -77,9 +80,9 @@ export function indexList(paths, descOf) {
 }
 
 export function ctaBand(title = 'Not sure what you need? Start with a conversation.', text = 'Tell us about your business, your family or your project. An advisor will come back with practical options and plain explanations. No pressure and no jargon.') {
-  return `<section class="cta-band"><div class="wrap">
+  return `<section class="cta-band cta-band-brand"><div class="wrap">
     <h2>${esc(title)}</h2><p>${esc(text)}</p>
-    <div class="btn-row"><a class="btn btn-primary" href="/get-a-quote/">Get a quote</a><a class="btn btn-light" href="/contact-us/">Speak to an advisor</a>${contactButtons(true)}</div>
+    <div class="btn-row"><a class="btn btn-primary" href="/get-a-quote/">Get a quote</a><a class="btn btn-light" href="${esc(consultationLink())}">Speak to an advisor</a>${contactButtons(true)}</div>
   </div></section>`;
 }
 
@@ -120,7 +123,7 @@ export function orgSchema() {
     name: site.name,
     slogan: site.tagline,
     url: abs('/'),
-    logo: abs('/favicon.svg'),
+    logo: abs('/images/chestnut-logo-correct.png'),
     address: addr,
     areaServed: { '@type': 'Country', name: 'Kenya' }
   };
@@ -148,15 +151,14 @@ export function layout(page) {
   const f = (title, items) => `<div><h2>${title}</h2><ul>${items.map(([p, n]) => `<li><a href="${p}">${n}</a></li>`).join('')}</ul></div>`;
   const footer = `<footer class="site-footer"><div class="wrap">
     <div class="foot-grid">
-      <div class="foot-brand"><span class="brand-name">${esc(site.name)}</span><p style="margin-top:.5rem">${esc(site.tagline)}. Practical insurance advice for individuals, businesses and organisations in Kenya.</p>
-        <p>${esc(site.addressLine)}${site.phoneDisplay ? `<br><a href="${esc(telLink())}">${esc(site.phoneDisplay)}</a>` : ''}${site.email ? `<br><a href="${esc(mailLink())}">${esc(site.email)}</a>` : ''}</p></div>
+      <div class="foot-brand"><h2>About Chestnut Insurance Agency</h2><p style="margin-top:.5rem">${esc(site.tagline)}. We help individuals, families, professionals, businesses and organisations in Kenya make informed insurance decisions with practical advice, clear options and support when it matters.</p>
+        <p><svg class="contact-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s7-6.4 7-12a7 7 0 0 0-14 0c0 5.6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg> ${esc(site.addressLine)}${site.phoneDisplay ? `<br><svg class="contact-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a13 13 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2C10 20 4 14 3 5c0-1 1-2 2-2Z"/></svg> <a href="${esc(telLink())}">${esc(site.phoneDisplay)}</a>` : ''}${site.whatsapp ? `<br><svg class="contact-icon contact-icon-wa" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 11.8a8.4 8.4 0 0 1-12.4 7.4L3 20l1-4.8A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="M8 7.5c.4-.5 1-.4 1.3 0l1 1.7-.7 1c.6 1.2 1.4 2 2.6 2.6l1-.7 1.7 1c.5.3.5 1 .1 1.3-.8.7-1.7.8-2.7.4-2.8-1.1-4.8-3.1-5.8-5.8-.4-1-.2-1.8.5-2.5Z"/></svg> <a href="${esc(waLink())}">WhatsApp</a>` : ''}${site.email ? `<br><svg class="contact-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg> <a href="${esc(mailLink())}">${esc(site.email)}</a>` : ''}</p></div>
       ${f('Business', [['/business-insurance-kenya/', 'Business insurance'], ['/sme-insurance-kenya/', 'SME insurance'], ['/wiba-insurance-kenya/', 'WIBA'], ['/professional-indemnity-insurance-kenya/', 'Professional indemnity'], ['/public-liability-insurance-kenya/', 'Public liability'], ['/business-property-insurance/fire/', 'Fire and property'], ['/cyber-insurance-kenya/', 'Cyber']])}
-      ${f('Personal', [['/motor-insurance-kenya/', 'Motor'], ['/medical-insurance-kenya/', 'Medical'], ['/travel-insurance-kenya/', 'Travel'], ['/home-insurance-kenya/', 'Home'], ['/personal-accident-insurance-kenya/', 'Personal accident'], ['/financial-products/', 'Financial products']])}
+      ${f('Personal', [['/motor-insurance-kenya/', 'Motor'], ['/medical-insurance-kenya/', 'Medical'], ['/travel-insurance-kenya/', 'Travel'], ['/home-insurance-kenya/', 'Home'], ['/personal-accident-insurance-kenya/', 'Personal accident'], ['/financial-products/', 'Wealth Management']])}
       ${f('Advisory', [['/insurance-portfolio-review/', 'Insurance review'], ['/claims-assistance/', 'Claims assistance'], ['/business-risk-assessment/', 'Risk assessment'], ['/insurance-tender-support/', 'Tender support'], ['/insurance-guides/', 'Guides']])}
       ${f('Chestnut', [['/about/', 'About'], ['/contact-us/', 'Contact'], ['/get-a-quote/', 'Get a quote'], ['/privacy/', 'Privacy notice']])}
     </div>
     <div class="foot-legal"><span>${esc(site.iraLicenceNote)}${site.iraLicenceNumber ? ' Licence no. ' + esc(site.iraLicenceNumber) + '.' : ''}</span>
-    <span>Chestnut is an intermediary. Policies are issued by insurers and are subject to their terms, conditions and exclusions. Information on this website is general and is not a substitute for advice on your circumstances.</span>
     <span>&copy; ${new Date().getFullYear()} ${esc(site.name)}</span></div>
   </div></footer>`;
 
@@ -180,10 +182,10 @@ export function layout(page) {
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Chestnut Insurance Agency. The Insurance Experts.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,650;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32"><link rel="icon" href="/brand/icon-192.png?v=2" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" media="print" onload="this.media=\u0027all\u0027">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="/styles.css?v=${cssVersion}">
 <noscript><style>.conditional[hidden]{display:block}</style></noscript>
 <script type="application/ld+json">${ld}</script>
 ${ga}
@@ -193,15 +195,14 @@ ${ga}
 <header class="site-header"><div class="wrap">
   <div class="nav-bar">
     <a class="brand" href="/" aria-label="${esc(site.name)} home">
-      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#006C67"/><path d="M32 10c-9 0-16 7-16 17 0 12 9 22 16 27 7-5 16-15 16-27 0-10-7-17-16-17z" fill="#D23C3C"/><path d="M32 18v30M32 28l-7-5M32 28l7-5M32 37l-8-5M32 37l8-5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>
-      <span class="brand-text"><span class="brand-name">Chestnut</span><span class="brand-sub">The Insurance Experts</span></span>
+      <img class="brand-logo" src="/images/chestnut-logo-correct.png" alt="Chestnut Insurance Agency" width="400" height="120" loading="eager" decoding="async">
     </a>
-    <nav aria-label="Primary"><ul class="nav-list">${navHtml}<li><a href="/contact-us/"${path === '/contact-us/' ? ' aria-current="page"' : ''}>Contact</a></li></ul></nav>
+    <nav aria-label="Primary"><ul class="nav-list">${navHtml}</ul></nav>
     <a class="btn btn-primary nav-cta" href="/get-a-quote/">Get a quote</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
   </div>
 </div>
-<div class="mobile-menu" id="mobile-menu"><div class="wrap"><ul>${nav.map(([p, n]) => `<li><a href="${p}">${n}</a></li>`).join('')}<li><a href="/contact-us/">Contact</a></li><li><a href="/financial-products/">Financial products</a></li></ul></div></div>
+<div class="mobile-menu" id="mobile-menu"><div class="wrap"><ul>${nav.map(([p, n]) => `<li><a href="${p}">${n}</a></li>`).join('')}</ul></div></div>
 </header>
 <main id="main">
 ${body}

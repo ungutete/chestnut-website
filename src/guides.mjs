@@ -3,6 +3,68 @@
 
 export const guides = [
   {
+    path: '/insurance-for-contractors-kenya/tender-checklist/',
+    parent: '/insurance-for-contractors-kenya/',
+    category: 'Contractors',
+    title: 'Contractor Insurance Tender Checklist Kenya | Chestnut',
+    h1: 'Contractor insurance checklist before submitting a tender',
+    desc: 'Review common insurance requirements before a Kenyan construction or contractor tender. Check CAR, liability, WIBA, plant, PI and contract-specific limits.',
+    answer: 'Before submitting a construction or contractor tender in Kenya, review the tender document for required insurance classes, limits, policy periods, endorsements, certificates and evidence of cover. Common requirements can include Contractors All Risks, public liability, WIBA, plant and machinery, motor, and professional indemnity where design or professional services are involved. The tender and contract determine what is actually required.',
+    sections: [
+      { h: '1. Read the insurance clause carefully', ul: ['List each required insurance class and the limit or sum insured', 'Check when cover must start and how long it must remain in force', 'Identify required endorsements, additional insureds, waiver wording or other special terms', 'Check whether evidence must be provided at tender stage, before site access or before contract signing', 'Confirm whether the requirement applies to subcontractors as well as the main contractor'] },
+      { h: '2. Contractors All Risks (CAR)', p: ['CAR is commonly considered for construction projects and can be structured around the contract works, materials and related insured interests. Review the project scope, contract value, temporary works, materials on site or in transit, testing and commissioning, existing property and any required maintenance period. Do not assume every item is automatically included; confirm the policy schedule and wording.'] },
+      { h: '3. Third-party and public liability', p: ['Construction activities can cause injury or damage to neighbouring property, visitors, pedestrians or other contractors. Check the tender limit, whether the policy must cover the specific project or operations, and any requirements for cross-liability or contractual liability wording.'] },
+      { h: '4. WIBA and employee-related cover', p: ['Prepare an accurate workforce and payroll declaration, including job categories, site workers, casual or seasonal staff and subcontractor arrangements. Check the tender wording for WIBA evidence and any additional group personal accident, medical or employer liability requirements. These benefits are not interchangeable; confirm each requested cover separately.'] },
+      { h: '5. Plant, machinery and vehicles', ul: ['Owned, hired or leased plant and equipment', 'Mobile plant working on site and transport between locations', 'Contractor vehicles and declared commercial use', 'Goods in transit for equipment, materials or tools', 'Whether the tender requires specified values, limits or certificates'] },
+      { h: '6. Professional indemnity for design or advice', p: ['If the contractor provides design, engineering, consulting, project management or other professional services, review whether PI is required. Confirm the services, limit, claims-made basis, retroactive date and continuity requirements. A standard CAR or public liability policy does not automatically replace professional indemnity.'] },
+      { h: '7. Create a tender insurance matrix', ul: ['Insurance class and tender clause', 'Required limit or sum insured', 'Policy period and project duration', 'Required endorsements and certificate wording', 'Insurer or provider eligibility requirements', 'Who must be insured: contractor, employer, subcontractor or project parties', 'Evidence required and deadline', 'Current policy status and any gap to be resolved'] },
+      { h: '8. Do not wait until award', p: ['Ask for clarification early if a requirement is unclear or if your existing policy cannot meet it. Obtain confirmation of insurer availability and terms before representing that a cover or endorsement will be in place. Premium, limits, wording and acceptance depend on underwriting and the insurer.'] }
+    ],
+    related: ['/insurance-for-contractors-kenya/', '/contractors-all-risks-insurance-kenya/', '/erection-all-risks-insurance-kenya/', '/public-liability-insurance-kenya/', '/wiba-insurance-kenya/', '/contractors-plant-machinery-insurance-kenya/', '/professional-indemnity-insurance-kenya/']
+  },
+
+  {
+    path: '/insurance-for-hotels-kenya/checklist/',
+    parent: '/insurance-for-hotels-kenya/',
+    category: 'Hospitality',
+    title: 'Hotel Insurance Checklist Kenya | Chestnut',
+    h1: 'Hotel and hospitality insurance checklist for Kenya',
+    desc: 'A practical hotel insurance checklist for Kenyan hotels, lodges and restaurants. Review property, interruption, guest liability, staff, equipment and renewals.',
+    answer: 'A hotel insurance review should cover the building and contents, stock, guest and public liability, employee exposures, equipment, money, vehicles and potential loss of revenue after an insured event. The checklist below helps hospitality businesses prepare for a renewal or insurance review; actual cover depends on insurer availability, underwriting and policy wording.',
+    sections: [
+      { h: '1. Start with your property and contents', ul: ['Buildings, extensions and improvements, where you are responsible for them', 'Furniture, fixtures, room equipment, kitchen equipment and laundry equipment', 'Stock, food, beverages, linen, cleaning supplies and other consumables', 'Guest-use equipment, recreational facilities and other declared assets', 'Values based on realistic replacement or reinstatement costs, not purchase price or book value alone'] },
+      { h: '2. Consider interruption and recovery time', p: ['A fire, major water damage or other insured event can close rooms, restaurants or facilities. If business interruption is available and appropriate, estimate how long it could take to repair, replace equipment, obtain approvals and restore normal operations. Review the indemnity period, insured causes of loss, dependencies and the basis used to calculate revenue or gross profit.'] },
+      { h: '3. Review guest, visitor and public liability', ul: ['Guest injuries in rooms, restaurants, pools, stairways and common areas', 'Food, beverage and event operations', 'Activities, excursions or facilities offered to guests', 'Contractual responsibilities to tour operators, booking platforms and event organisers', 'Limits required by leases, lenders, contracts or operating arrangements'] },
+      { h: '4. Check employee and contractor exposures', p: ['Prepare an accurate staff and payroll summary, including relevant job categories and seasonal or casual arrangements. Review WIBA and any additional employee benefits. Consider how maintenance contractors, security, cleaning and outsourced service providers work on your premises, and check contractual insurance requirements.'] },
+      { h: '5. Identify equipment and specialist risks', ul: ['Boilers, lifts, generators, refrigeration, kitchen machinery and laundry equipment', 'Electrical and electronic equipment, CCTV, access control and point-of-sale systems', 'Money handling, cash deposits and stock movement', 'Vehicles, deliveries and goods in transit where applicable', 'Cyber and data risks involving reservations, guest records, payment systems and business email'] },
+      { h: '6. Review fire, security and risk controls', p: ['Document fire detection and suppression, extinguishers, emergency exits, electrical inspections, security arrangements, CCTV, access control, water protection and maintenance schedules. Tell your advisor about any changes, renovations, new facilities, occupancy patterns or activities that may affect the risk.'] },
+      { h: '7. Gather information before renewal', ul: ['Current policies, schedules and relevant wording', 'Renewal dates, premiums, claims history and outstanding claims', 'Room count, occupancy, facilities, annual revenue and expected seasonal variation', 'Asset, stock and equipment schedules with values', 'Payroll, employee categories and contractors', 'Fire, security, maintenance and risk-control details', 'Contracts, lender requirements, tour-operator agreements and tender requirements'] },
+      { h: '8. Questions to ask your advisor', ul: ['Are the declared activities and facilities accurate?', 'Are sums insured based on realistic replacement values?', 'What exclusions, excesses, sub-limits and conditions are important?', 'How is business interruption calculated and what recovery period is appropriate?', 'Do guest activities, events, pools, excursions or outsourced services need to be declared?', 'What evidence of risk controls may the insurer request?', 'How should claims be notified and what records should be retained?'] }
+    ],
+    related: ['/insurance-for-hotels-kenya/', '/business-property-insurance/', '/business-property-insurance/business-interruption/', '/public-liability-insurance-kenya/', '/wiba-insurance-kenya/', '/machinery-breakdown-insurance-kenya/']
+  },
+
+  {
+    path: '/insurance-for-hotels-kenya/business-interruption-guide/',
+    parent: '/insurance-for-hotels-kenya/',
+    category: 'Hospitality',
+    title: 'Hotel Business Interruption Insurance Kenya | Recovery Period Guide',
+    h1: 'Hotel business interruption: how to estimate your recovery period',
+    desc: 'How Kenyan hotels can estimate business interruption recovery time, review indemnity periods, seasonality, fixed costs and policy conditions.',
+    answer: 'The recovery period should reflect the time a hotel may realistically need to recover after a covered property loss—not simply the number of days required to repair visible damage. Consider approvals, equipment replacement, rebuilding, reopening, occupancy recovery, seasonal demand, fixed costs and the policy’s indemnity-period definition. The actual response depends on the insured event, policy wording, limits and conditions.',
+    sections: [
+      { h: '1. Start with the damage scenario', p: ['Estimate likely disruption for scenarios such as a kitchen fire, damage to guest rooms, a major water loss or essential equipment damage. Partial closure may affect only some rooms or facilities, while a larger event could prevent the entire property from operating.'] },
+      { h: '2. Build a restoration timeline', ul: ['Emergency response, clean-up and loss assessment', 'Specialist inspections and approvals', 'Procurement of replacement materials', 'Repair or rebuilding work and contractor availability', 'Replacement or installation of specialist equipment', 'Testing, staff preparation and reopening', 'Gradual return to normal occupancy and revenue levels'] },
+      { h: '3. Account for seasonality', p: ['Revenue may vary by month, holiday period, events, destination demand and booking patterns. Prepare monthly revenue and occupancy information and discuss how the policy calculation treats seasonal variation.'] },
+      { h: '4. Understand the indemnity period', p: ['The indemnity period is policy-defined and is not necessarily the same as physical repair time. Check the wording, start point, selected period, waiting period, limits and basis of settlement.'] },
+      { h: '5. Identify continuing costs and dependencies', ul: ['Payroll and essential staffing', 'Rent, loan or other contractual obligations', 'Utilities, security and maintenance costs', 'Suppliers, booking channels and service dependencies', 'Temporary facilities or operating arrangements where feasible', 'Restoration costs, subject to policy terms'] },
+      { h: '6. Prepare financial information', ul: ['Monthly revenue, occupancy and room-rate history', 'Restaurant, events, spa or ancillary revenue where applicable', 'Budgets and forecasts', 'Payroll and continuing-cost information', 'Existing policy schedules and business interruption wording', 'Realistic repair, replacement and reopening milestones'] },
+      { h: '7. Questions to ask before renewal', ul: ['What insured events trigger business interruption cover?', 'How is loss of revenue or gross profit calculated?', 'Is the indemnity period long enough for the realistic recovery timeline?', 'Are there waiting periods, deductibles, sub-limits or special conditions?', 'How are seasonality and dependencies treated?', 'Are declared activities, facilities and revenue streams accurate?', 'What records help support a claim?'] },
+      { h: 'Important policy note', p: ['Business interruption is not a guarantee that all lost revenue or every closure will be compensated. Cover is subject to the insured cause of loss, policy wording, exclusions, conditions, limits, waiting periods and insurer assessment. This guide is general information, not a substitute for reviewing your policy.'] }
+    ],
+    related: ['/insurance-for-hotels-kenya/', '/insurance-for-hotels-kenya/checklist/', '/business-property-insurance/business-interruption/', '/business-property-insurance/', '/public-liability-insurance-kenya/']
+  },
+  {
     path: '/wiba-insurance-kenya/guide/',
     parent: '/wiba-insurance-kenya/',
     category: 'Employers',
@@ -18,7 +80,7 @@ export const guides = [
       { h: 'Practical checklist', ul: ['Confirm the policy period and renewal date', 'Check that payroll and job categories reflect today\u2019s workforce', 'Know how to notify the insurer of an injury and keep the contact on site', 'Keep injury records and report according to current legal requirements', 'Review cover after hiring surges or new site operations'] },
       { h: 'Check current requirements', p: ['Procedures and requirements can change. This guide is general education, not legal advice. Confirm current obligations with the relevant authority and your advisor.'] }
     ],
-    related: ['/wiba-insurance-kenya/', '/employers-liability-insurance-kenya/', '/group-life-insurance-kenya/']
+    related: ['/wiba-insurance-kenya/', '/wiba-insurance-kenya/casual-seasonal-workers-guide/', '/employers-liability-insurance-kenya/', '/group-life-insurance-kenya/']
   },
   {
     path: '/professional-indemnity-insurance-kenya/guide/',
@@ -56,7 +118,7 @@ export const guides = [
     path: '/insurance-guides/comprehensive-vs-third-party-motor-insurance/',
     parent: '/insurance-guides/',
     category: 'Motor',
-    title: 'Comprehensive vs Third-Party Motor Insurance Kenya | Chestnut',
+    title: 'Comprehensive vs Third-Party Motor Cover | Kenya',
     h1: 'Comprehensive vs third-party motor insurance in Kenya',
     desc: 'Understand the difference between comprehensive and third-party motor cover in Kenya, and how to choose based on your vehicle and budget.',
     answer: 'Third-party cover pays for injury or damage you cause to other people and their property. Comprehensive cover does that and also protects your own vehicle against accidental damage, fire and theft. If losing the vehicle would hurt you financially, comprehensive cover is usually the safer choice.',
@@ -101,4 +163,57 @@ export const guides = [
     ],
     related: ['/insurance-portfolio-review/', '/business-insurance-kenya/', '/business-property-insurance/fire/']
   }
+  ,
+  {
+    path:'/medical-insurance-kenya/guides/',
+    parent:'/medical-insurance-kenya/',
+    category:'Individuals and families',
+    title:'How to Choose Medical Insurance in Kenya | Chestnut Guide',
+    h1:'How to choose medical insurance in Kenya',
+    desc:'Compare medical insurance in Kenya by hospital network, limits, waiting periods, exclusions, pre-existing conditions and out-of-pocket costs.',
+    answer:'The best medical insurance for you depends on who needs cover, the hospitals you use, your budget and the policy limits. Compare the benefits and exclusions, not just the premium. A cheaper policy can have a smaller network, lower limits or more restrictions.',
+    sections:[
+      {h:'Start with who needs cover',p:['Individual, family, employer and group medical plans can be structured differently. List the people to be covered, their ages and any specific needs before comparing options.']},
+      {h:'Check hospital access',ul:['Confirm hospitals and clinics you actually use are in the provider network','Understand whether treatment is cashless, reimbursement-based or both','Check referral requirements and how emergencies are handled']},
+      {h:'Compare limits and benefits',ul:['Overall annual limit and sub-limits','Inpatient and outpatient benefits','Maternity, dental, optical and specialist treatment, if included','Chronic and pre-existing conditions provisions','Emergency treatment and evacuation, where relevant']},
+      {h:'Understand waiting periods and exclusions',p:['Waiting periods may apply to specific benefits. Pre-existing conditions, chronic conditions, maternity, dental, optical and other services can be treated differently. Read the schedule and wording and ask the insurer to explain restrictions relevant to your situation.']},
+      {h:'Look beyond the quoted premium',ul:['Excesses, co-payments and benefit limits','Hospital network and service arrangements','Renewal terms and eligibility rules','Claims and pre-authorisation procedures','Whether benefits match your expected use']},
+      {h:'What to prepare for a comparison',ul:['People to be insured and ages','Preferred hospitals','Existing cover and renewal date','Budget range and priority benefits','Any provider-required medical information']}
+    ],
+    related:['/medical-insurance-kenya/','/medical-insurance-kenya/individual-family/','/medical-insurance-kenya/group/']
+  },
+  {
+    path:'/motor-insurance-kenya/guide/',
+    parent:'/motor-insurance-kenya/',
+    category:'Motor',
+    title:'How to Compare Motor Insurance in Kenya | Chestnut Guide',
+    h1:'How to compare motor insurance in Kenya',
+    desc:'A practical checklist for comparing motor insurance in Kenya: cover type, vehicle value, excess, extensions, claims service and declared use.',
+    answer:'Do not compare motor insurance by premium alone. Check that the cover type, vehicle value, declared use, excesses, extensions and policy conditions are comparable. The lowest quotation may not provide the protection or service you need.',
+    sections:[
+      {h:'Compare like-for-like cover',ul:['Third party only','Third party, fire and theft, where available','Comprehensive cover for insured damage to your own vehicle as well as third-party liability']},
+      {h:'Check the vehicle value and declared use',p:['Confirm the make, model, year, value and use are accurate. Private, commercial, PSV, hire or delivery use can affect eligibility, pricing and policy terms.']},
+      {h:'Review the excess and extensions',ul:['Accidental damage excess and any special excesses','Windscreen and window limits','Towing or roadside assistance','Loss of use or courtesy car benefits, where offered','Other extensions and their limits']},
+      {h:'Ask about claims handling',ul:['How claims are reported','Approved repairers and repair process','Documents required after an accident','How the insurer communicates during the claim']},
+      {h:'Use a comparison checklist',p:['Ask for quotations on the same cover type, vehicle value, use and extensions. Compare the policy wording and schedule. Confirm any benefit limits and exclusions before paying.']}
+    ],
+    related:['/motor-insurance-kenya/','/motor-insurance-kenya/private-car/','/motor-insurance-kenya/commercial-fleet/']
+  },
+  {
+    path:'/employee-benefits/group-life-vs-wiba/',
+    parent:'/employee-benefits-insurance/',
+    category:'Employers',
+    title:'Group Life vs WIBA Insurance in Kenya | Chestnut',
+    h1:'Group life insurance vs WIBA in Kenya',
+    desc:'Understand the difference between WIBA insurance and group life insurance for Kenyan employers, including purpose, benefits and employee eligibility.',
+    answer:'WIBA and group life insurance serve different purposes. WIBA addresses an employer’s statutory liability for work-related injury or disease. Group life is an employee benefit that provides a death benefit under the scheme terms. One does not replace the other.',
+    sections:[
+      {h:'What WIBA does',p:['WIBA insurance is arranged to insure the employer’s liability under the Work Injury Benefits Act for covered work-related injury or occupational disease. The workforce, payroll and job categories should be accurately declared.']},
+      {h:'What group life does',p:['Group life is a benefit arranged for eligible employees under the scheme terms. It generally provides a death benefit, with eligibility, benefit amounts, exclusions and other conditions set by the arrangement.']},
+      {h:'Why employers may arrange both',p:['WIBA addresses the statutory work-injury framework, while group life can form part of an employee benefits package. Employers should review each benefit separately and confirm the scope and conditions.']},
+      {h:'Questions to ask when reviewing staff cover',ul:['Does the WIBA schedule reflect all employees, payroll and work categories?','Who is eligible for group life and what benefit applies?','Are employees and beneficiaries aware of the claims process?','Are policy periods, exclusions and conditions clear?','Do other benefits such as medical or group personal accident have a distinct purpose?']}
+    ],
+    related:['/wiba-insurance-kenya/','/wiba-insurance-kenya/guide/','/group-life-insurance-kenya/','/employee-benefits-insurance/']
+  }
+
 ];

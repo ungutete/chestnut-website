@@ -1,5 +1,5 @@
 // CENTRAL SITE CONFIGURATION
-// Everything that needs confirming before launch lives here.
+// Central configuration for public site details and integrations.
 // Empty strings are treated as "not yet available": the site hides the
 // matching button or link instead of inventing a value.
 
@@ -9,19 +9,19 @@ export const site = {
   tagline: 'The Insurance Experts',
   url: 'https://www.chestnut.co.ke', // CONFIRM canonical host (www or non-www) before launch
 
-  // ---- CONTACT DETAILS: REPLACE BEFORE LAUNCH ----
+  // ---- CONFIRMED CONTACT DETAILS ----
   phone: '+254721233951',
   phoneDisplay: '0721 233 951',
   whatsapp: '254721233951',
   email: 'info@chestnut.co.ke',
   officeHours: '24/7 through online channels',
 
-  // ---- ADDRESS ----
+  // ---- CONFIRMED OFFICE ADDRESS ----
   addressLine: 'Lavington Mall, James Gichuru Road, Nairobi',
   locality: 'Nairobi',
   country: 'KE',
 
-  // ---- REGULATORY ----
+  // ---- CONFIRMED REGULATORY DETAILS ----
   iraLicenceNote: 'Chestnut Insurance Agency is an insurance agency licensed by the Insurance Regulatory Authority (IRA).',
   iraLicenceNumber: 'IRA/05/44335/2026',
 
@@ -30,6 +30,8 @@ export const site = {
   // If empty, forms fall back to opening the visitor's email app (needs `email`).
   // If both are empty, forms validate, then tell the visitor plainly that the form is not connected yet.
   formEndpoint: '',
+  // Add your Calendly booking URL here before publishing consultation CTAs.
+  calendlyUrl: 'https://calendly.com/chestnut-info/30min',
 
   // ---- ANALYTICS ----
   ga4Id: '', // e.g. 'G-XXXXXXXXXX'. Loaded only when set.

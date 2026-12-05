@@ -5,11 +5,12 @@ import { site, hasContact } from './src/config.mjs';
 import { business } from './src/products-business.mjs';
 import { personal, financial } from './src/products-personal.mjs';
 import { guides } from './src/guides.mjs';
+import { industries } from './src/industries.mjs';
+import { specialBusiness } from './src/special-business.mjs';
 import { legacy } from './src/redirects.mjs';
-import { industryPages } from './src/preview-combined-pages.mjs';
 import {
   esc, abs, registry, layout, crumbTrail, crumbsHtml, crumbsSchema, faqHtml, faqSchema, ul, indexList,
-  ctaBand, field, formShell, contactButtons, waLink, telLink, mailLink
+  ctaBand, field, formShell, contactButtons, waLink, telLink, mailLink, consultationLink
 } from './src/render.mjs';
 
 const DIST = path.resolve('dist');
@@ -28,8 +29,6 @@ add('/insurance-solutions/', 'Insurance Solutions', null);
 add('/personal-insurance/', 'Personal Insurance', '/insurance-solutions/');
 add('/financial-products/', 'Financial Products', null);
 add('/insurance-advisory-services/', 'Advisory Services', null);
-add('/insurance-by-industry/', 'Insurance by Industry', '/insurance-solutions/');
-industryPages.forEach((p) => add(p.path, p.label, '/insurance-by-industry/', p.blurb));
 add('/insurance-guides/', 'Resources', null);
 add('/about/', 'About Chestnut', null);
 add('/contact-us/', 'Contact', null);
@@ -86,28 +85,176 @@ const services = [
     faqs: [['How early should I contact you?', 'As soon as you see the requirement. Some covers take time to arrange.']]
   }
 ];
+services.push(
+  {
+    path: '/insurance-policy-contract-review/', label: 'Policy and Contract Review', kind: 'generic',
+    title: 'Insurance Policy and Contract Review | Chestnut',
+    h1: 'Insurance Policy and Contract Review',
+    desc: 'Review policy wording, schedules and contractual insurance requirements to identify gaps, conditions and questions before you commit.',
+    lead: 'Insurance documents and contract clauses can be difficult to interpret. We help you review what a policy says, what a contract requires and what questions should be resolved before you sign, renew or rely on the cover.',
+    does: ['Review policy schedules and key wording against your stated needs', 'Identify limits, exclusions, conditions, warranties and reporting obligations to pay attention to', 'Compare contract or tender insurance clauses with existing cover', 'Prepare a clear list of issues and questions for insurers or the contracting party', 'Explain the practical implications in plain language'],
+    need: ['Policy schedule and wording, if available', 'Relevant contract, tender or lease clauses', 'Your business activity and the reason for the review'],
+    steps: [['Share documents','Send the policy, contract clause or documents you want reviewed.'],['Review','We identify key terms, gaps, obligations and points needing clarification.'],['Discussion','We explain the findings and possible next steps.'],['Action','If you instruct us, we can help seek clarification or explore alternative cover.']],
+    limits: ['This is an insurance review, not a legal opinion. Legal interpretation of a contract should be confirmed with your lawyer.', 'Insurer decisions and cover are subject to underwriting and policy terms.'],
+    faqs: [['Can you review a policy I did not arrange?','Yes. Share the documents and tell us what you want to understand. We will confirm the scope of assistance.']]
+  },
+  {
+    path: '/insurance-renewal-management/', label: 'Insurance Renewal Management', kind: 'generic',
+    title: 'Insurance Renewal Management Kenya | Chestnut',
+    h1: 'Insurance Renewal Management',
+    desc: 'Prepare for insurance renewal early, review values and exposures, seek terms and compare options before expiry.',
+    lead: 'Renewal should be a review of the business as it is today, not a repeat of last year’s policy. We help organise the process, update information, identify changes and seek renewal terms in good time.',
+    does: ['Create a renewal timeline and list the information insurers need', 'Review sums insured, payroll, turnover, activities and locations', 'Identify changes in risk, claims or contractual requirements', 'Seek renewal terms and alternatives where you instruct us', 'Compare premiums, limits, exclusions and conditions', 'Help track outstanding documents and decisions'],
+    need: ['Current policy schedules and renewal dates', 'Updated asset, stock, payroll or turnover information as relevant', 'Claims and incident history', 'Changes to business activities, locations or contracts'],
+    steps: [['Plan','Start before expiry and identify the covers due.'],['Update','Refresh the information and confirm changes.'],['Market','We seek terms from insurers where instructed and available.'],['Compare and decide','Review options and choose what to renew or change.']],
+    limits: ['Renewal terms and availability depend on insurers and the information provided.', 'We cannot guarantee lower premiums or uninterrupted cover if instructions or information arrive late.'],
+    faqs: [['When should I start?','Ideally begin several weeks before expiry. Complex risks or tender requirements may need more time.']]
+  },
+  {
+    path: '/insurance-procurement-support/', label: 'Insurance Procurement Support', kind: 'generic',
+    title: 'Insurance Procurement Support Kenya | Chestnut',
+    h1: 'Insurance Procurement Support',
+    desc: 'Support for organisations procuring insurance: prepare requirements, compare insurer quotations and review cover and terms.',
+    lead: 'Insurance procurement is more than collecting prices. We help organisations define the requirement, gather quotations, compare the coverage and conditions, and document the decision-making process.',
+    does: ['Help develop an insurance schedule or request for quotation', 'Clarify the required covers, limits, extensions and information', 'Coordinate quotation requests with insurers, subject to your instruction', 'Compare responses on coverage, limits, exclusions, excesses and price', 'Highlight differences and questions for the procurement team', 'Support the organisation through selection and placement instructions'],
+    need: ['Current programme or draft requirements', 'Procurement timeline and evaluation criteria', 'Asset, payroll, turnover or exposure information relevant to the covers'],
+    steps: [['Define','Clarify the organisation’s risk and insurance requirements.'],['Request','Seek quotations from suitable insurers where instructed.'],['Compare','Prepare a structured comparison of terms and pricing.'],['Decide','Support your team with questions and next steps.']],
+    limits: ['Insurer participation and quotation availability are not guaranteed.', 'Procurement rules and the organisation’s internal approvals remain the client’s responsibility.'],
+    faqs: [['Can you help us compare quotations we already have?','Yes. We can review the quotations and compare the coverage, terms, exclusions, limits and excesses, not just price.']]
+  },
+  {
+    path: '/insurance-programme-management/', label: 'Insurance Programme Management', kind: 'generic',
+    title: 'Insurance Programme Management | Chestnut',
+    h1: 'Insurance Programme Management',
+    desc: 'Help organisations coordinate insurance policies, renewals, documents, changes, reporting and claims support across their programme.',
+    lead: 'For organisations with several policies, locations, assets or departments, insurance administration can become fragmented. We help create a clearer view of the programme and coordinate key insurance tasks.',
+    does: ['Maintain a consolidated view of policies, insurers, limits and expiry dates', 'Coordinate renewal planning and information collection', 'Help track certificates, endorsements and policy documents', 'Support policy changes as operations or assets change', 'Coordinate claims follow-up and outstanding information', 'Provide periodic programme review and issue tracking'],
+    need: ['Policy list and schedules', 'Locations, assets and operating departments', 'Renewal calendar and key contacts', 'Known claims, incidents or outstanding issues'],
+    steps: [['Map','Compile the existing policies and key information.'],['Organise','Create a renewal and document-tracking approach.'],['Coordinate','Help manage information, changes and follow-ups.'],['Review','Identify programme issues and actions for the next cycle.']],
+    limits: ['Scope and frequency of programme-management support will be agreed with the client.', 'Insurers retain responsibility for issuing policies, endorsements and claim decisions.'],
+    faqs: [['Is this only for large organisations?','It can help any organisation with multiple policies or renewals, although the scope should be proportionate to the programme.']]
+  },
+  {
+    path: '/employee-insurance-education/', label: 'Employee Insurance Education', kind: 'generic',
+    title: 'Employee Insurance Education and Benefits Awareness | Chestnut',
+    h1: 'Employee Insurance Education',
+    desc: 'Help employees understand workplace insurance and benefits, what cover provides, how to access it and how claims or notifications work.',
+    lead: 'Employee benefits are more useful when people understand them. We can help organisations provide practical education on the insurance benefits they offer, including what is covered, key limits, exclusions, contacts and how to access support.',
+    does: ['Explain employee insurance benefits in plain language', 'Provide education on WIBA, group medical, group life and other benefits in scope', 'Clarify how to access care, report an incident or notify a claim', 'Prepare FAQs and practical guidance for staff', 'Deliver briefings or sessions for employees and HR teams'],
+    need: ['Current benefit and policy summaries', 'Employee audience and preferred format', 'Questions or recurring issues from staff'],
+    steps: [['Agree the scope','Confirm which benefits and employee groups are covered.'],['Prepare','Develop a practical briefing based on the actual policies.'],['Deliver','Conduct the agreed session or provide materials.'],['Follow up','Answer agreed questions and identify recurring issues.']],
+    limits: ['Education is based on the actual policy documents provided. It does not amend policy terms or replace the insurer’s formal wording.', 'Availability, format and fees, if any, will be agreed before delivery.'],
+    faqs: [['Can this be tailored to our employees?','Yes. The content can be tailored to your workforce, benefit structure and common questions.']]
+  }
+);
 services.forEach((s) => add(s.path, s.label, '/insurance-advisory-services/', blurbOf(s.lead)));
 
 const personalHub = new Set(personal.filter((p) => p.parent === '/personal-insurance/' || p.path.startsWith('/motor') || p.path.startsWith('/medical') || p.path.startsWith('/travel')).map((p) => p.path));
-const allProducts = [...business, ...personal, ...financial];
+const allProducts = [...business, ...personal, ...financial, ...specialBusiness];
 allProducts.forEach((p) => add(p.path, p.label, p.parent, blurbOf(p.lead)));
+industries.forEach((p) => add(p.path, p.label, p.parent, blurbOf(p.lead)));
 guides.forEach((g) => add(g.path, g.h1.replace(/^./, (c) => c.toUpperCase()), g.parent));
 
 // ---------------------------------------------------------------- helpers
 const emit = (p, html, noindex = false) => pages.push({ path: p, html, noindex });
 const quoteLink = (p) => `/get-a-quote/?cover=${encodeURIComponent(p)}`;
-const heroCtas = (p, who = 'a quote') => `<div class="btn-row"><a class="btn btn-primary" href="${quoteLink(p)}">Request ${who}</a><a class="btn btn-ghost" href="/contact-us/">Speak to an advisor</a></div>`;
+const heroCtas = (p, who = 'a quote') => `<div class="btn-row"><a class="btn btn-primary" href="${quoteLink(p)}">Request ${who}</a><a class="btn btn-ghost" href="${esc(consultationLink())}">Speak to an advisor</a></div>`;
 const disclaimer = '<p class="callout callout-teal"><strong>General information only.</strong> What is covered, the terms and the premium depend on the insurer\u2019s policy wording, your circumstances and the information you disclose. Nothing here is a promise of cover.</p>';
 
 // ---------------------------------------------------------------- product pages
+// ---------------------------------------------------------------- industry-specific pages
+function industryPages() {
+  for (const p of industries) {
+    const trail = crumbTrail(p.path, p.label);
+    const indexPage = Boolean(p.cards);
+    const body = indexPage ? `
+<section class="page-hero"><div class="wrap">${crumbsHtml(trail)}<p class="eyebrow">Business insurance · Kenya</p><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p></div></section>
+<section class="section"><div class="wrap"><div class="solution-featured industry-cards">${p.cards.map(([h,t,url])=>`<a class="solution-feature" href="${url}"><div class="solution-feature-content"><div><h3>${esc(h)}</h3><p>${esc(t)}</p><span class="solution-link">Explore sector <span aria-hidden="true">→</span></span></div></div></a>`).join('')}</div>${ctaBand()}</div></section>` : `
+<section class="page-hero"><div class="wrap">${crumbsHtml(trail)}<p class="eyebrow">Industry insurance · Kenya</p><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p><div class="btn-row"><a class="btn btn-primary" href="/get-a-quote/?cover=${encodeURIComponent(p.path)}">Request a quote</a><a class="btn btn-ghost" href="${esc(consultationLink())}">Speak to an advisor</a></div></div></section>
+<section class="section"><div class="wrap"><div class="product-grid"><article class="prose">
+<h2>Risks to consider</h2>${p.risks.map(([h,t])=>`<div class="risk"><h3>${esc(h)}</h3><p>${esc(t)}</p></div>`).join('')}
+<h2>Insurance covers to discuss</h2>${ul(p.covers)}
+<h2>What to have ready</h2>${ul(p.info)}
+<h2>How Chestnut can help</h2><p>We can review your activities, property, people, contracts and existing insurance, then help you request and compare suitable options. The appropriate cover depends on the details of your risk and insurer underwriting.</p>${p.faqs?.length ? `<h2>Frequently asked questions</h2>${faqHtml(p.faqs)}` : ""}
+<p class="callout callout-teal"><strong>Important:</strong> The appropriate cover depends on your activities, policy terms, insurer underwriting and availability. This page is general information, not a guarantee that any particular risk is covered.</p>
+</article><aside class="aside"><div class="aside-box"><h2>Related insurance</h2>${indexList(p.related)}</div><div class="aside-box"><h2>Start a conversation</h2><p>Tell us about your operations and what you need to protect.</p><a class="btn btn-primary" href="/get-a-quote/?cover=${encodeURIComponent(p.path)}">Request a quote</a></div></aside></div></div></section>
+${ctaBand('Let us review your business risks.', 'Share your business details and we will help you identify the insurance options to discuss.')}`;
+    emit(p.path, layout({ path:p.path, title:p.title, desc:p.desc, body, schema:[{ '@type':indexPage?'CollectionPage':'WebPage', '@id':abs(p.path)+'#page', url:abs(p.path), name:p.title, description:p.desc, isPartOf:{'@id':abs('/#website')} }, crumbsSchema(trail), faqSchema(p.faqs)] }));
+  }
+}
+industryPages();
+
+function businessLandingPage(p) {
+  const trail = crumbTrail(p.path, p.label);
+  const coverGroups = [
+    { title: 'Property and assets', intro: 'Buildings, stock, equipment and the income your business relies on.', links: ['/business-property-insurance/', '/business-property-insurance/fire/', '/business-property-insurance/burglary/', '/business-property-insurance/business-interruption/'], art: 'property', tone: 'light' },
+    { title: 'People and employee benefits', intro: 'Cover for employees and benefits you provide to your team.', links: ['/wiba-insurance-kenya/', '/employers-liability-insurance-kenya/', '/medical-insurance-kenya/group/', '/group-life-insurance-kenya/'], art: 'people', tone: 'teal' },
+    { title: 'Liability and professional risk', intro: 'Claims involving customers, third parties, professional services or management.', links: ['/public-liability-insurance-kenya/', '/professional-indemnity-insurance-kenya/', '/directors-officers-insurance-kenya/', '/cyber-insurance-kenya/'], art: 'shield', tone: 'warm' },
+    { title: 'Operations, transit and projects', intro: 'Goods in transit, vehicles, equipment and construction projects.', links: ['/marine-insurance-kenya/', '/goods-in-transit-insurance-kenya/', '/motor-insurance-kenya/commercial-fleet/', '/engineering-insurance-kenya/', '/contractors-all-risks-insurance-kenya/', '/contractors-plant-machinery-insurance-kenya/'], art: 'operations', tone: 'dark' }
+  ];
+  const businessTypes = [
+    ['Retail, wholesale and distribution', 'Stock, premises, customer liability, money, deliveries and employee risks.', '/images/website-generated/sme.jpg', 'retail'],
+    ['Hospitality, restaurants and accommodation', 'Property, interruption, guest liability, staff and day-to-day operations.', '/images/website-generated/for-your-business.avif', 'hospitality', '/insurance-for-hotels-kenya/'],
+    ['Contractors and project businesses', 'Contract works, plant, third-party liability, WIBA and tender requirements.', '/images/website-generated/for-projects-and-engineering.avif', 'contractors', '/insurance-for-contractors-kenya/'],
+    ['Professional and service businesses', 'Professional indemnity, cyber, office assets, employee benefits and liability.', '/images/website-generated/for-your-profession.avif', 'professional'],
+    ['Manufacturing, workshops and logistics', 'Machinery, property, interruption, transit, fleet and workforce risks.', '/images/website-generated/cargo.jpg', 'logistics'],
+    ['Schools, clinics and organisations', 'Property, liability, employees, specialist equipment and service-related exposures.', '/images/website-generated/for-your-employees.avif', 'organisations', '/insurance-for-schools-kenya/']
+  ];
+  const coverLinks = (links) => links.filter(x => registry.has(x)).map(x => `<li><a href="${x}">${esc(registry.get(x).label)} <span aria-hidden="true">↗</span></a></li>`).join('');
+  const body = `
+<section class="biz-hero"><div class="wrap">
+  ${crumbsHtml(trail)}
+  <div class="biz-hero-grid">
+    <div class="biz-hero-copy">
+      <p class="eyebrow">Business insurance · Kenya</p>
+      <h1>${esc(p.h1)}</h1>
+      <p class="biz-hero-lead">Your business has its own risks. We help you identify what needs protecting, compare suitable insurance options and understand the cover before you decide.</p>
+      <div class="biz-hero-actions"><a class="btn btn-primary" href="/get-a-quote/?cover=%2Fbusiness-insurance-kenya%2F">Request business insurance options</a><a class="biz-hero-secondary" href="https://wa.me/254721233951?text=Hello%20Chestnut%2C%20I%20would%20like%20to%20discuss%20business%20insurance." rel="noopener">Talk to us on WhatsApp <span aria-hidden="true">↗</span></a></div>
+      <p class="biz-hero-note">For SMEs, employers, organisations and corporate businesses.</p>
+    </div>
+    <div class="biz-hero-image">
+      <img src="/images/website-generated/business-hub.jpg" alt="Business owners and teams at work in Kenya" width="900" height="700" loading="eager">
+      <div class="biz-image-caption"><span>Insurance advice built around</span><strong>the business you run.</strong></div>
+    </div>
+  </div>
+</div></section>
+<section class="section biz-cover-section"><div class="wrap">
+  <div class="biz-section-heading"><div><p class="eyebrow">Explore business cover</p><h2>What does your business need to protect?</h2></div><p>Start with the assets, people, responsibilities and operations that matter to your business. These are the main areas we can help you review.</p></div>
+  <div class="biz-cover-groups">
+    ${coverGroups.map((g,i)=>`<article class="biz-cover-group biz-cover-${g.tone}"><div class="biz-cover-art biz-art-${g.art}" aria-hidden="true"><span>0${i+1}</span><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="46" stroke="currentColor" stroke-width="1.5" opacity=".35"/><path d="${g.art==='property'?'M25 75V48L60 25L95 48V75H25Z M45 75V55H75V75':g.art==='people'?'M36 78V53C36 45 44 39 52 39S68 45 68 53V78 M25 78H95 M80 40C88 40 94 46 94 54V78':'M32 45L60 25L88 45V77H32Z M48 77V52H72V77'}" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="biz-cover-content"><div class="biz-cover-group-heading"><div><h3>${esc(g.title)}</h3><p>${esc(g.intro)}</p></div></div><ul>${coverLinks(g.links)}</ul></div></article>`).join('')}
+  </div>
+</div></section>
+<section class="section section-warm biz-sectors"><div class="wrap">
+  <div class="biz-section-heading"><div><p class="eyebrow">Industry and operations</p><h2>Insurance for different types of businesses</h2></div><p>Two businesses can own similar assets but face different risks. We consider how you work, who you serve and the contracts you need to meet.</p></div>
+  <div class="biz-sector-list">${businessTypes.map(([h,t,img,slug,url],i)=>`<article class="biz-sector-tile biz-sector-${slug}"><img src="${img}" alt="" width="1200" height="800" loading="lazy" decoding="async"><div class="biz-sector-overlay"><span class="biz-sector-number">0${i+1}</span><h3>${url ? `<a class="biz-sector-link" href="${url}">${esc(h)} <span aria-hidden="true">↗</span></a>` : esc(h)}</h3><p>${esc(t)}</p></div></article>`).join('')}</div><p class="biz-industry-more"><a class="btn btn-ghost" href="/insurance-by-industry/">Explore insurance by industry</a></p>
+</div></section>
+<section class="section biz-review"><div class="wrap">
+  <div class="biz-review-grid"><div><p class="eyebrow">Insurance review</p><h2>Small gaps can become expensive problems.</h2><p>Insurance is worth reviewing when your business changes, or when the values, terms and requirements in your existing policies may no longer match your operations.</p><a class="btn btn-primary" href="/insurance-portfolio-review/">Review your existing cover</a></div>
+    <div class="biz-review-points"><article><h3>Values that have changed</h3><p>Stock, equipment and buildings may be insured at values that no longer reflect replacement costs.</p></article><article><h3>Cover that doesn't connect</h3><p>One policy may protect property while another addresses liability, leaving gaps between the two.</p></article><article><h3>Requirements you need to meet</h3><p>Clients, tenders, landlords and lenders may require specific cover or limits.</p></article></div>
+  </div>
+</div></section>
+<section class="section biz-process"><div class="wrap">
+  <div class="biz-section-heading"><div><p class="eyebrow">How we work</p><h2>From business details to clear options</h2></div><p>You remain in control. We help you understand the risk, approach suitable insurers and make an informed decision.</p></div>
+  <div class="biz-process-steps"><article><span>01</span><h3>Understand your business</h3><p>We discuss your operations, assets, people, locations and insurance requirements.</p></article><article><span>02</span><h3>Compare suitable options</h3><p>We seek terms where appropriate and explain differences in cover, limits, exclusions, excesses and price.</p></article><article><span>03</span><h3>Support beyond placement</h3><p>We help with onboarding, policy changes, renewals and claims follow-up.</p></article></div>
+</div></section>
+<section class="section section-warm biz-quote-info"><div class="wrap">
+  <div class="biz-quote-grid"><div><p class="eyebrow">Getting started</p><h2>What helps us prepare a quote?</h2><p>Share what you know. If anything is missing, we can guide you through the next steps.</p></div><div class="biz-quote-list"><ul>${ul(p.info)}</ul><a href="/get-a-quote/?cover=%2Fbusiness-insurance-kenya%2F" class="biz-text-link">Start a business enquiry <span aria-hidden="true">→</span></a></div></div>
+</div></section>
+<section class="section biz-faq"><div class="wrap"><div class="biz-section-heading"><div><p class="eyebrow">Common questions</p><h2>Business insurance FAQs</h2></div><p>Understand the basics before you decide what to arrange.</p></div><div class="biz-faq-content">${faqHtml(p.faqs)}</div></div></section>
+<section class="section biz-related"><div class="wrap"><div class="biz-section-heading"><div><p class="eyebrow">Further help</p><h2>Explore related cover and advice</h2></div><p>Visit a specific cover page or speak to us if you need help identifying the right starting point.</p></div>${indexList(p.related)}<div class="biz-related-cta"><a class="btn btn-primary" href="/get-a-quote/">Request business insurance options</a><a class="biz-text-link" href="/insurance-advisory-services/">Explore advisory services <span aria-hidden="true">→</span></a></div></div></section>
+${ctaBand('Let’s review what your business needs to protect.', 'Tell us about your business and the cover you need. We will help you identify the next step and explain your options.')}`;
+  emit(p.path, layout({ path:p.path, title:p.title, desc:p.desc, body, schema:[{ '@type':'WebPage', '@id':abs(p.path)+'#page', url:abs(p.path), name:p.title, description:p.desc, isPartOf:{'@id':abs('/#website')} }, crumbsSchema(trail), faqSchema(p.faqs)] }));
+}
+
 function productPage(p) {
+  if (p.path === '/business-insurance-kenya/') { businessLandingPage(p); return; }
   const isFin = Boolean(p.financial);
   const trail = crumbTrail(p.path, p.label);
   const group = isFin ? 'Financial products (not insurance)' : personalHub.has(p.path) || p.path.startsWith('/home') || p.path.startsWith('/personal-acc') || p.path.startsWith('/group-life') ? 'Insurance' : 'Business insurance';
   const rel = (p.related || []).filter((x) => registry.has(x));
   const gds = (p.guides || []).filter((x) => registry.has(x));
   const finBox = isFin
-    ? `<div class="callout"><strong>This is not insurance.</strong> Chestnut does not manufacture, manage or guarantee this product. It is provided by a licensed provider under that provider\u2019s terms, and returns or benefits are not guaranteed. ${todo('CONFIRM before launch: Chestnut\u2019s authority and provider arrangements for this product, and add the provider disclosures')}</div>`
+    ? (p.path === '/money-market-funds-kenya/' ? '' : `<div class="callout"><strong>This is not insurance.</strong> Chestnut does not manufacture, manage or guarantee this product. It is provided by a licensed provider under that provider\u2019s terms, and returns or benefits are not guaranteed. ${todo('CONFIRM before launch: Chestnut\u2019s authority and provider arrangements for this product, and add the provider disclosures')}</div>`)
     : disclaimer;
   const body = `
 <section class="page-hero"><div class="wrap">
@@ -115,7 +262,7 @@ function productPage(p) {
   <p style="margin-top:var(--s5)"><span class="pill${isFin ? ' pill-fin' : ''}">${group}</span></p>
   <h1>${esc(p.h1)}</h1>
   <p class="lead">${esc(p.lead)}</p>
-  ${isFin ? `<div class="btn-row"><a class="btn btn-primary" href="/contact-us/">Speak to an advisor</a></div>` : heroCtas(p.path)}
+  ${isFin ? `<div class="btn-row"><a class="btn btn-primary" href="${esc(consultationLink())}">Speak to an advisor</a></div>` : heroCtas(p.path)}
 </div></section>
 <div class="wrap product-grid">
   <article class="prose">
@@ -135,7 +282,7 @@ function productPage(p) {
     <div class="aside-box">
       <h2>${isFin ? 'Talk to an advisor' : `Request a ${esc(p.label.toLowerCase())} quote`}</h2>
       <p>${isFin ? 'Tell us your goal and we will explain what is available and what Chestnut can assist with.' : 'Share a few details and an advisor will respond with options. It takes about two minutes.'}</p>
-      <a class="btn btn-primary" href="${isFin ? '/contact-us/' : quoteLink(p.path)}">${isFin ? 'Speak to an advisor' : 'Get a quote'}</a>
+      <a class="btn btn-primary" href="${isFin ? consultationLink() : quoteLink(p.path)}">${isFin ? 'Speak to an advisor' : 'Get a quote'}</a>
       ${site.whatsapp ? `<a class="btn btn-ghost" href="${esc(waLink(`Hello Chestnut, I would like to ask about ${p.label}.`))}" rel="noopener">Chat on WhatsApp</a>` : ''}
       ${site.phone ? `<a class="btn btn-ghost" href="${esc(telLink())}">Call ${esc(site.phoneDisplay || site.phone)}</a>` : ''}
     </div>
@@ -167,7 +314,7 @@ function guidePage(g) {
 <article class="article">
   <p class="answer">${esc(g.answer)}</p>
   ${g.sections.map((s) => `<h2>${esc(s.h)}</h2>${(s.p || []).map((x) => `<p>${esc(x)}</p>`).join('')}${s.ul ? ul(s.ul) : ''}`).join('')}
-  <p class="callout callout-teal">This guide is general education about insurance in Kenya. It is not legal or financial advice and does not describe any specific policy. Policy wording, exclusions and the law that applies at the time govern. <a href="/contact-us/">Speak to an advisor</a> about your situation.</p>
+  <p class="callout callout-teal">This guide is general education about insurance in Kenya. It is not legal or financial advice and does not describe any specific policy. Policy wording, exclusions and the law that applies at the time govern. <a href="${esc(consultationLink())}">Speak to an advisor</a> about your situation.</p>
   <div class="btn-row"><a class="btn btn-primary" href="/get-a-quote/">Get a quote</a><a class="btn btn-ghost" href="/insurance-portfolio-review/">Request a review</a></div>
   <div class="read-next"><h2 style="font-size:1.3rem">Related</h2>${indexList(rel, (p, r) => r.blurb)}</div>
 </article>`;
@@ -194,19 +341,34 @@ ${ctaBand()}`;
 
 const sect = (h, intro, list) => `<section class="section"><div class="wrap"><div class="split"><div><h2>${esc(h)}</h2><p style="color:var(--ink-soft)">${esc(intro)}</p></div><div>${list}</div></div></div></section>`;
 
-hubPage({
-  path: '/insurance-solutions/', label: 'Insurance Solutions',
-  title: 'Insurance Solutions in Kenya | Business and Personal | Chestnut',
-  desc: 'Find the insurance that fits your business, profession or family. Chestnut explains each cover and helps you request a quotation.',
-  h1: 'Insurance solutions, organised around you', lead: 'Start with who you are and what you need to protect. Each page explains the cover in plain language, what to watch for, and what we need to quote.',
-  body:
-    sect('For your business', 'Property, people, liability and operations.', indexList(['/business-insurance-kenya/', '/sme-insurance-kenya/', '/business-property-insurance/', '/wiba-insurance-kenya/', '/public-liability-insurance-kenya/', '/marine-insurance-kenya/', '/goods-in-transit-insurance-kenya/', '/motor-insurance-kenya/commercial-fleet/'])) +
-    `<div class="section-warm">` + sect('For your profession', 'Cover for advice, governance and digital risk.', indexList(['/professional-indemnity-insurance-kenya/', '/directors-officers-insurance-kenya/', '/cyber-insurance-kenya/', '/public-liability-insurance-kenya/'])) + `</div>` +
-    sect('For projects and engineering', 'Construction, plant and machinery.', indexList(['/engineering-insurance-kenya/', '/contractors-all-risks-insurance-kenya/', '/contractors-plant-machinery-insurance-kenya/'])) +
-    `<div class="section-warm">` + sect('For your employees', 'Benefits and obligations.', indexList(['/wiba-insurance-kenya/', '/employers-liability-insurance-kenya/', '/medical-insurance-kenya/group/', '/group-life-insurance-kenya/', '/travel-insurance-kenya/corporate/'])) + `</div>` +
-    sect('For you and your family', 'Personal protection.', indexList(['/motor-insurance-kenya/', '/medical-insurance-kenya/', '/travel-insurance-kenya/', '/home-insurance-kenya/', '/personal-accident-insurance-kenya/'])) +
-    `<section class="section section-warm"><div class="wrap"><p>Looking for savings, pensions or money market funds? Those are not insurance, so they sit separately under <a href="/financial-products/">Financial Products</a>.</p></div></section>`
-});
+// Audience-led Insurance Solutions page redesign
+const solutionCard = (path) => {
+  const r = registry.get(path);
+  if (!r) return '';
+  return `<article class="solution-product-card"><a href="${path}"><h3>${esc(r.label)}</h3><p>${esc(r.blurb || '')}</p><span class="solution-card-link">View <span aria-hidden="true">→</span></span></a></article>`;
+};
+const solutionAudience = ({id,title,eyebrow,desc,image,paths,featurePosition='left'}) => {
+  const feature = `<a class="solution-audience-feature" href="#solution-${id}" style="--feature-image:url('${image}')"><div class="solution-feature-overlay"><span class="solution-feature-count">${paths.length} covers</span><h3>${title}</h3><p>${desc}</p></div></a>`;
+  const cards = paths.map(solutionCard).join('');
+  return `<section class="solution-audience-section" id="solution-${id}"><div class="wrap"><div class="solution-audience-heading"><div><p class="eyebrow">${eyebrow}</p><h2>${title}</h2></div><p>${desc}</p></div><div class="solution-audience-layout solution-feature-${featurePosition}">${feature}<div class="solution-products-grid">${cards}</div></div></div></section>`;
+};
+const solutionTrail = crumbTrail('/insurance-solutions/', 'Insurance Solutions');
+const solutionBody = `
+<section class="solutions-hero"><div class="wrap solutions-hero-inner">
+  ${crumbsHtml(solutionTrail)}
+  <div class="solutions-hero-copy"><p class="eyebrow">Insurance solutions</p><h1>Insurance solutions, organised around you</h1><p class="lead">Start with who you are and what you need to protect. Each page explains the cover in plain language, what to watch for, and what we need to quote.</p>
+  <nav class="solutions-audience-nav" aria-label="Jump to insurance audience"><a href="#solution-business">Your business</a><a href="#solution-profession">Your profession</a><a href="#solution-engineering">Projects and engineering</a><a href="#solution-employees">Your employees</a><a href="#solution-family">You and your family</a></nav></div>
+  <div class="solutions-hero-visual" aria-hidden="true"></div>
+</div></section>
+${solutionAudience({id:'business',eyebrow:'Business protection',title:'For your business',desc:'Property, people, liability and operations.',image:'/images/website-generated/for-your-business.avif',paths:['/business-insurance-kenya/','/sme-insurance-kenya/','/business-property-insurance/','/wiba-insurance-kenya/','/public-liability-insurance-kenya/','/marine-insurance-kenya/','/goods-in-transit-insurance-kenya/','/motor-insurance-kenya/commercial-fleet/']})}
+${solutionAudience({id:'profession',eyebrow:'Professional and specialist cover',title:'For your profession',desc:'Cover for advice, governance and digital risk.',image:'/images/website-generated/for-your-profession.avif',paths:['/professional-indemnity-insurance-kenya/','/directors-officers-insurance-kenya/','/cyber-insurance-kenya/','/public-liability-insurance-kenya/'],featurePosition:'right'})}
+${solutionAudience({id:'engineering',eyebrow:'Projects and assets',title:'For projects and engineering',desc:'Construction, plant and machinery.',image:'/images/website-generated/for-projects-and-engineering.avif',paths:['/engineering-insurance-kenya/','/contractors-all-risks-insurance-kenya/','/contractors-plant-machinery-insurance-kenya/']})}
+${solutionAudience({id:'employees',eyebrow:'Employee benefits and obligations',title:'For your employees',desc:'Benefits, health and workplace obligations.',image:'/images/website-generated/for-your-employees.avif',paths:['/wiba-insurance-kenya/','/employers-liability-insurance-kenya/','/medical-insurance-kenya/group/','/group-life-insurance-kenya/','/travel-insurance-kenya/corporate/'],featurePosition:'right'})}
+${solutionAudience({id:'family',eyebrow:'Personal protection',title:'For you and your family',desc:'Protection for your health, home, travels and everyday life.',image:'/images/website-generated/for-you-and-your-family.avif',paths:['/motor-insurance-kenya/','/medical-insurance-kenya/','/travel-insurance-kenya/','/home-insurance-kenya/','/personal-accident-insurance-kenya/']})}
+<section class="section section-warm solutions-financial-note"><div class="wrap"><p>Looking for savings, pensions or money market funds? Those are not insurance, so they sit separately under <a href="/financial-products/">Financial Products</a>.</p></div></section>
+${ctaBand('Not sure what you need? Start with a conversation.', 'Tell us about your business, your family or your project. An advisor will point you to the right cover.')}
+`;
+emit('/insurance-solutions/', layout({path:'/insurance-solutions/',title:'Insurance Solutions in Kenya | Business and Personal | Chestnut',desc:'Find the insurance that fits your business, profession or family. Chestnut explains each cover and helps you request a quotation.',body:solutionBody,schema:[{'@type':'CollectionPage',url:abs('/insurance-solutions/'),name:'Insurance Solutions in Kenya',description:'Insurance solutions organised around audiences and needs.'},crumbsSchema(solutionTrail)]}));
 
 hubPage({
   path: '/personal-insurance/', label: 'Personal Insurance',
@@ -221,31 +383,45 @@ hubPage({
   path: '/financial-products/', label: 'Financial Products', pill: { text: 'Separate from insurance', fin: true },
   title: 'Financial Products in Kenya | Savings, MMFs, Pensions | Chestnut',
   desc: 'General information about money market funds, savings and education plans, and pensions. These are financial products, not insurance.',
-  h1: 'Financial products', lead: 'Savings and investment products are different from insurance. They are provided by licensed providers under their own terms. This section explains them in general terms.',
-  body: `<section class="section"><div class="wrap"><div class="callout"><strong>Important.</strong> Chestnut does not manufacture, manage or guarantee these products. Returns and benefits are not guaranteed and can vary. ${todo('CONFIRM before launch: which products Chestnut is authorised and contractually able to distribute, the providers involved, and required disclosures. Remove any page that cannot be supported.')}</div>` +
+  h1: 'Wealth Management & Financial Solutions', lead: 'Plan for the milestones that matter: from building savings and funding education to preparing for retirement. Chestnut Insurance Agency helps Kenyan individuals and families explore financial solutions aligned with their goals and time horizons.',
+  body: `<section class="section"><div class="wrap"><div class="callout callout-teal"><strong>Build a plan around your goals.</strong> Explore savings, education, investment and retirement solutions with an advisor. Product availability, providers, fees, terms and risks will be explained before you make a decision.</div>` +
     indexList(['/money-market-funds-kenya/', '/savings-and-education-plans-kenya/', '/pension-and-retirement-planning-kenya/']) + `</div></section>`
 });
 
-hubPage({
-  path: '/insurance-advisory-services/', label: 'Advisory Services',
-  title: 'Insurance Advisory Services Kenya | Review, Claims, Risk | Chestnut',
-  desc: 'Insurance portfolio reviews, claims assistance, business risk assessments and tender support from Chestnut Insurance Agency in Nairobi.',
-  h1: 'Advice that goes beyond buying a policy', lead: 'Insurance is only useful if it fits your risks and responds when you need it. Our advisory services help before you buy, at renewal and when a claim arises.',
-  body: sect('Advisory services', 'Choose the one that matches where you are.', indexList(services.map((s) => s.path)))
-});
+{
+  const p = '/insurance-advisory-services/';
+  const title = 'Insurance Advisory Services Kenya | Review, Claims, Risk | Chestnut';
+  const desc = 'Insurance portfolio reviews, claims assistance, business risk assessments and tender support from Chestnut Insurance Agency in Nairobi.';
+  const trail = crumbTrail(p, 'Advisory Services');
+  const body = `
+<section class="advisory-hero advisory-hero-image-led"><div class="wrap advisory-hero-frame"><div class="advisory-hero-grid">
+  <div class="advisory-hero-copy">
+    ${crumbsHtml(trail)}
+    <p class="eyebrow">Advisory services</p>
+    <h1>Advice that goes beyond buying a policy</h1>
+    <p class="advisory-hero-lead">Are you responsible for managing insurance? We help HR, Admin, Finance and Procurement teams navigate the complex insurance marketplace, from selecting suitable cover to managing renewals, claims and insurance programmes.</p>
+    <div class="btn-row advisory-hero-actions"><a class="btn btn-primary" href="${esc(consultationLink())}">Talk to an advisor</a><a class="btn btn-ghost" href="#advisory-services">Browse the nine services</a><a class="btn btn-ghost" href="/contact-us/">Contact us</a></div>
+  </div>
+  <div class="advisory-hero-image"><img src="/images/website-generated/advisory-services-hero.jpg" alt="African HR professionals reviewing employee benefits and insurance together in a Nairobi office" width="1672" height="941" loading="eager" decoding="async"></div>
+</div></div></section>
+<section class="section advisory-services-section" id="advisory-services"><div class="wrap"><div class="advisory-services-heading"><h2>Nine ways we help</h2><p>Before you buy, at renewal and when a claim arises</p></div><div class="solution-cards advisory-service-cards">${services.map((s, i) => `<article class="solution-card advisory-service-card advisory-service-card-${i+1}"><span class="advisory-service-number" aria-hidden="true">${i+1}</span><h3><a href="${s.path}">${esc(s.label)}</a></h3><p>${esc(s.lead)}</p><a class="textlink" href="${s.path}">Learn more <span aria-hidden="true">→</span></a></article>`).join('')}</div></div></section>
+${ctaBand('Advice for the risks you actually face.', 'Tell us what you need help with and we will guide you through the next step.')}`;
+  emit(p, layout({ path:p, title, desc, body, schema:[{ '@type':'CollectionPage', url:abs(p), name:title, description:desc }, crumbsSchema(trail)] }));
+}
 
 // ---------------------------------------------------------------- service pages
-function serviceForm(kind) {
+function serviceForm(kind, serviceLabel = 'Advisory service') {
   const base = field({ id: 'name', label: 'Your name', required: true, autocomplete: 'name' }) +
     `<div class="row">${field({ id: 'phone', label: 'Phone', type: 'tel', required: true, autocomplete: 'tel' })}${field({ id: 'email', label: 'Email', type: 'email', required: true, autocomplete: 'email' })}</div>`;
   const extra = {
     review: field({ id: 'company', label: 'Business name', required: true }) + `<div class="row">${field({ id: 'current_covers', label: 'Current covers', hint: 'e.g. fire, WIBA, motor' })}${field({ id: 'renewal', label: 'Renewal date', type: 'date' })}</div>`,
     claims: `<div class="row">${field({ id: 'insurer', label: 'Insurer' })}${field({ id: 'policy_type', label: 'Type of policy', required: true, hint: 'e.g. motor, fire' })}</div>${field({ id: 'incident_date', label: 'Date of incident', type: 'date', required: true })}`,
     risk: field({ id: 'company', label: 'Business name', required: true }) + `<div class="row">${field({ id: 'industry', label: 'Industry', required: true })}${field({ id: 'employees', label: 'Number of employees' })}</div>`,
-    tender: field({ id: 'company', label: 'Organisation', required: true }) + `<div class="row">${field({ id: 'deadline', label: 'Submission deadline', type: 'date', required: true })}${field({ id: 'procuring', label: 'Procuring entity' })}</div>`
+    tender: field({ id: 'company', label: 'Organisation', required: true }) + `<div class="row">${field({ id: 'deadline', label: 'Submission deadline', type: 'date', required: true })}${field({ id: 'procuring', label: 'Procuring entity' })}</div>`,
+    generic: field({ id: 'company', label: 'Business or organisation name' }) + field({ id: 'service_details', label: 'What would you like help with?', type: 'textarea', required: true })
   }[kind];
-  const msg = { review: 'Anything you want us to focus on', claims: 'Brief description of what happened', risk: 'What worries you most about the business', tender: 'Which insurance requirements does the tender set?' }[kind];
-  return formShell(`service-${kind}`, `${kind} enquiry from website`, base + extra + field({ id: 'message', label: msg, type: 'textarea', required: kind === 'claims' || kind === 'tender' }), 'Send request');
+  const msg = { review: 'Anything you want us to focus on', claims: 'Brief description of what happened', risk: 'What worries you most about the business', tender: 'Which insurance requirements does the tender set?', generic: 'Any additional details' }[kind];
+  return formShell(`service-${kind}`, `${serviceLabel} enquiry from website`, base + extra + field({ id: 'message', label: msg, type: 'textarea', required: kind === 'claims' || kind === 'tender' }), 'Send request');
 }
 services.forEach((s) => {
   const trail = crumbTrail(s.path, s.label);
@@ -259,32 +435,25 @@ ${s.kind === 'claims' && (site.phone || site.whatsapp) ? `<div class="btn-row">$
   <h2>Please note</h2>${ul(s.limits)}
   <h2>Questions</h2>${faqHtml(s.faqs)}
 </article>
-<aside class="aside"><div class="aside-box" id="request"><h2>${s.kind === 'claims' ? 'Request claims support' : 'Make a request'}</h2><p>Tell us a little and an advisor will respond.</p>${serviceForm(s.kind)}</div></aside></div>
+<aside class="aside"><div class="aside-box" id="request"><h2>${s.kind === 'claims' ? 'Request claims support' : 'Make a request'}</h2><p>Tell us a little and an advisor will respond.</p>${serviceForm(s.kind, s.label)}</div></aside></div>
 ${ctaBand()}`;
   emit(s.path, layout({ path: s.path, title: s.title, desc: s.desc, body, schema: [{ '@type': 'WebPage', url: abs(s.path), name: s.title, description: s.desc }, crumbsSchema(trail), faqSchema(s.faqs)] }));
 });
-
-// ---------------------------------------------------------------- industry pages (combined preview)
-{
-  const industryIndexBody = `<section class="page-hero"><div class="wrap">${crumbsHtml(crumbTrail('/insurance-by-industry/', 'Insurance by Industry'))}<p style="margin-top:var(--s5)"><span class="pill">Business insurance</span></p><h1>Insurance by Industry</h1><p class="lead">Insurance considerations for businesses with distinct operating risks. Start with your sector, then review the covers against your actual activities, contracts and assets.</p></div></section><section class="section"><div class="wrap"><div class="card-grid">${industryPages.map(p => `<article class="card"><h2><a href="${p.path}">${esc(p.label)}</a></h2><p>${esc(p.blurb)}</p><a class="textlink" href="${p.path}">Explore ${esc(p.label.toLowerCase())} &rarr;</a></article>`).join('')}</div></div></section>${ctaBand()}`;
-  emit('/insurance-by-industry/', layout({path:'/insurance-by-industry/',title:'Insurance by Industry Kenya | Chestnut Insurance Agency',desc:'Explore insurance considerations for hospitality, construction, schools and short-stay accommodation businesses in Kenya.',body:industryIndexBody,schema:[{'@type':'WebPage',url:abs('/insurance-by-industry/'),name:'Insurance by Industry'}]}));
-  for (const p of industryPages) {
-    const trail = crumbTrail(p.path, p.label);
-    const body = `<section class="page-hero"><div class="wrap">${crumbsHtml(trail)}<p style="margin-top:var(--s5)"><span class="pill">Industry insurance</span></p><h1>${esc(p.h1)}</h1><p class="lead">${esc(p.lead)}</p><div class="btn-row"><a class="btn btn-primary" href="/get-a-quote/?industry=${encodeURIComponent(p.label)}">Request a quote</a><a class="btn btn-ghost" href="/contact-us/">Speak to an advisor</a></div></div></section><section class="section"><div class="wrap"><div class="split"><div class="prose"><h2>Risks to consider</h2>${p.risks.map(([h,t])=>`<h3>${esc(h)}</h3><p>${esc(t)}</p>`).join('')}<h2>Insurance covers to discuss</h2>${ul(p.covers)}<h2>What to have ready</h2>${ul(p.checklist)}<p class="form-note">The appropriate cover depends on your activities, policy terms, insurer underwriting and availability. This page is general information, not a guarantee that any particular risk is covered.</p></div><aside class="aside"><div class="aside-box"><h2>Related insurance</h2>${indexList(p.related)}<p><a class="textlink" href="/insurance-advisory-services/">Insurance advisory services</a></p></div></aside></div></div></section>${ctaBand('Need an insurance programme for your sector?','Tell us about your operations and requirements. We can help you review the risks and discuss appropriate insurance options.')}`;
-    emit(p.path, layout({path:p.path,title:p.title,desc:p.desc,body,schema:[{'@type':'WebPage',url:abs(p.path),name:p.title,description:p.desc},crumbsSchema(trail)]}));
-  }
-}
-
 
 // ---------------------------------------------------------------- resources hub
 {
   const cats = [...new Set(guides.map((g) => g.category))];
   hubPage({
-    path: '/insurance-guides/', label: 'Resources',
-    title: 'Insurance Guides for Kenya | Chestnut Resources',
-    desc: 'Plain-language insurance guides for Kenyan businesses, professionals and families: WIBA, professional indemnity, motor, SME checklists and more.',
-    h1: 'Insurance guides and resources', lead: 'Clear, practical explanations written for Kenyan businesses, professionals and families. Each guide links to the cover it explains and to the next step.',
-    body: `<section class="section"><div class="wrap">${cats.map((c) => `<h2 style="margin-top:var(--s6)">${esc(c)}</h2>${indexList(guides.filter((g) => g.category === c).map((g) => g.path), (p) => guides.find((g) => g.path === p).desc)}`).join('')}</div></section>`
+    path: '/insurance-guides/', label: 'Our Blog',
+    title: 'Insurance Blog Kenya | Chestnut Insurance Agency',
+    desc: 'Insurance blog and guides for Kenya: business cover, WIBA, professional indemnity, motor, medical, marine cargo, claims, costs and risk management.',
+    h1: 'Insurance Blog: Guides, Risk Insights & Practical Advice for Kenya', lead: 'Insurance insights for Kenyan businesses, professionals, employers, families, motorists, importers and property owners. Explore practical guides, risk checklists, insurance costs, claims advice and cover requirements.',
+    body: (() => {
+      const imageFor = (category) => category === 'Motor' ? '/images/site/motor.jpg' : category === 'Employers' ? '/images/site/business.jpg' : category === 'Professionals' ? '/images/site/individuals.jpg' : category === 'Marine' ? '/images/site/marine.jpg' : category === 'Medical' ? '/images/site/medical.jpg' : category === 'Travel' ? '/images/site/travel.jpg' : category === 'Claims' ? '/images/site/claims.jpg' : category === 'SMEs' ? '/images/site/business.jpg' : '/images/site/wealth.jpg';
+      const card = (g, featured = false) => `<article class="blog-card${featured ? ' blog-card-featured' : ''}"><a class="blog-card-image" href="${g.path}"><img src="${imageFor(g.category)}" alt="" width="1200" height="675" loading="lazy" decoding="async"><span class="blog-category">${esc(g.category)}</span></a><div class="blog-card-body"><p class="blog-meta">Chestnut Editorial · ${new Date(site.published).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</p><h3><a href="${g.path}">${esc(g.h1)}</a></h3><p>${esc(g.desc)}</p><a class="blog-read" href="${g.path}">Read more <span aria-hidden="true">→</span></a></div></article>`;
+      const featured = guides[0], rest = guides.slice(1);
+      return `<section class="blog-listing"><div class="wrap"><div class="blog-featured">${card(featured,true)}</div><div class="blog-grid">${rest.map(g=>card(g)).join('')}</div></div></section>`;
+    })()
   });
 }
 
@@ -322,13 +491,13 @@ ${site.whatsapp ? `<a class="btn btn-ghost" href="${esc(waLink())}" rel="noopene
 {
   const trail = crumbTrail('/contact-us/', 'Contact');
   const items = [];
-  if (site.whatsapp) items.push(`<li><strong>WhatsApp</strong><a href="${esc(waLink())}" rel="noopener">Start a chat</a></li>`); else items.push(`<li><strong>WhatsApp</strong>${todo('Add WhatsApp number in src/config.mjs')}</li>`);
-  if (site.phone) items.push(`<li><strong>Phone</strong><a href="${esc(telLink())}">${esc(site.phoneDisplay || site.phone)}</a></li>`); else items.push(`<li><strong>Phone</strong>${todo('Add phone number in src/config.mjs')}</li>`);
-  if (site.email) items.push(`<li><strong>Email</strong><a href="${esc(mailLink())}">${esc(site.email)}</a></li>`); else items.push(`<li><strong>Email</strong>${todo('Add email address in src/config.mjs')}</li>`);
-  items.push(`<li><strong>Office</strong>${esc(site.addressLine)}${site.addressLine === 'Lavington Mall, Nairobi' ? ' ' + todo('Confirm floor, unit and street') : ''}</li>`);
+  if (site.whatsapp) items.push(`<li><strong><span aria-hidden="true">☏</span> WhatsApp</strong><a href="${esc(waLink())}" rel="noopener">Start a chat</a></li>`); else items.push(`<li><strong><span aria-hidden="true">☏</span> WhatsApp</strong>${todo('Add WhatsApp number in src/config.mjs')}</li>`);
+  if (site.phone) items.push(`<li><strong><span aria-hidden="true">☎</span> Phone</strong><a href="${esc(telLink())}">${esc(site.phoneDisplay || site.phone)}</a></li>`); else items.push(`<li><strong><span aria-hidden="true">☎</span> Phone</strong>${todo('Add phone number in src/config.mjs')}</li>`);
+  if (site.email) items.push(`<li><strong><span aria-hidden="true">✉</span> Email</strong><a href="${esc(mailLink())}">${esc(site.email)}</a></li>`); else items.push(`<li><strong><span aria-hidden="true">✉</span> Email</strong>${todo('Add email address in src/config.mjs')}</li>`);
+  items.push(`<li><strong><span aria-hidden="true">📍</span> Office</strong>${esc(site.addressLine)}${site.addressLine === 'Lavington Mall, Nairobi' ? ' ' + todo('Confirm floor, unit and street') : ''}</li>`);
   items.push(`<li><strong>Hours</strong>${site.officeHours ? esc(site.officeHours) : todo('Add office hours in src/config.mjs')}</li>`);
   const body = `
-<section class="page-hero"><div class="wrap">${crumbsHtml(trail)}<h1 style="margin-top:var(--s5)">Contact Chestnut Insurance Agency</h1><p class="lead">Speak to an insurance advisor about business, professional or personal cover, a renewal, or a claim.</p></div></section>
+<section class="page-hero"><div class="wrap">${crumbsHtml(trail)}<h1 style="margin-top:var(--s5)">Contact Chestnut Insurance Agency</h1><p class="lead">Speak to an insurance advisor about business, professional or personal cover, a renewal, or a claim.</p><div class="btn-row"><a class="btn btn-primary" href="${esc(consultationLink())}">Book a Consultation</a><a class="btn btn-ghost" href="/insurance-portfolio-review/">Request a Free Review</a></div></div></section>
 <div class="wrap section"><div class="split split-even">
   <div><h2>Reach us</h2><ul class="contact-list">${items.join('')}</ul>
     <p style="margin-top:var(--s5)" class="form-note">Prefer to start with details? Use <a href="/get-a-quote/">the quote form</a>, <a href="/insurance-portfolio-review/">request a review</a> or <a href="/claims-assistance/">ask for claims help</a>.</p></div>
@@ -357,7 +526,7 @@ ${site.whatsapp ? `<a class="btn btn-ghost" href="${esc(waLink())}" rel="noopene
   <p>We focus on business and specialist insurance, including professional indemnity, WIBA, liability, property, engineering and marine, alongside personal covers for motor, medical, travel and home.</p>
   <p class="callout callout-teal">${esc(site.iraLicenceNote)}${site.iraLicenceNumber ? ' Licence number ' + esc(site.iraLicenceNumber) + '.' : ' ' + todo('Add IRA licence number and confirm wording against the IRA register')}</p></div>
 </div></div></section>
-<section class="section"><div class="wrap"><div class="split"><div><h2>The people</h2></div><div class="prose"><p>${todo('Add founder and advisor profiles: names, roles and verified qualifications. Do not publish credentials that are not documented.')}</p></div></div></div></section>
+
 ${ctaBand('Let us look at your insurance.', 'Whether you are buying for the first time or reviewing at renewal, start with a conversation.')}`;
   emit('/about/', layout({ path: '/about/', title: 'About Chestnut Insurance Agency | The Insurance Experts', desc: 'Chestnut is a Nairobi insurance agency offering advice-led business, professional and personal insurance. Learn how we work and what we stand for.', body, schema: [{ '@type': 'AboutPage', url: abs('/about/') }, crumbsSchema(trail)] }));
 }
@@ -367,7 +536,6 @@ ${ctaBand('Let us look at your insurance.', 'Whether you are buying for the firs
   const trail = crumbTrail('/privacy/', 'Privacy Notice');
   const body = `<section class="page-hero"><div class="wrap">${crumbsHtml(trail)}<h1 style="margin-top:var(--s5)">Privacy notice</h1></div></section>
 <div class="wrap section"><div class="prose" style="max-width:46rem">
-<p class="callout">${todo('DRAFT for legal review. Have this notice reviewed against the Kenya Data Protection Act, 2019 and Chestnut\u2019s actual data practices before launch.')}</p>
 <h2>What we collect</h2><p>When you complete a form on this website we collect the details you enter, such as your name, contact details and information about the cover you are asking about.</p>
 <h2>How we use it</h2><p>We use your details to respond to your enquiry, prepare quotations and provide advice. With your instruction, we share the information insurers need with them to obtain terms.</p>
 <h2>Your choices</h2><p>You may ask what we hold about you and ask us to correct or delete it, subject to legal and regulatory requirements. Contact us using the details on our <a href="/contact-us/">contact page</a>.</p>
@@ -390,13 +558,12 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
   ];
   const latest = guides.slice(0, 4).map((g) => g.path);
   const body = `
-<section class="hero"><div class="wrap hero-grid">
+<section class="hero hero-photo"><div class="wrap hero-grid">
   <div>
     <p class="eyebrow">The Insurance Experts &middot; Nairobi</p>
-    <h1>Insurance advice and protection for <em>individuals, businesses and organisations</em></h1>
-    <p class="lead">Chestnut helps you understand your risks, choose suitable cover, compare options and handle renewals and claims. Advice first, plain language always.</p>
-    <div class="btn-row"><a class="btn btn-primary" href="/get-a-quote/">Get a quote</a><a class="btn btn-ghost" href="/insurance-portfolio-review/">Request an insurance review</a></div>
-    <p class="hero-note">${esc(site.iraLicenceNote)} </p>
+    <h1>Insurance advice and protection for <span class="hero-highlight">individuals, businesses and organisations</span></h1>
+    <p class="lead">Chestnut Insurance Agency is a Kenyan insurance agency helping businesses, professionals, families and organisations arrange motor, medical, business, property, liability, marine cargo and specialist insurance. We work with established insurance companies in Kenya including APA, Britam, CIC, Jubilee, Old Mutual and other providers to source suitable cover, compare terms and support clients through renewals and claims.</p>
+    <div class="btn-row"><a class="btn btn-primary" href="${esc(consultationLink())}">Book a Consultation</a><a class="btn btn-light" href="/insurance-portfolio-review/">Free Insurance Review</a><a class="btn btn-ghost" href="/get-a-quote/">Get a Quote</a></div>
   </div>
   <div class="paths">
     <p class="paths-title">Where would you like to start?</p><p class="paths-sub">Choose the path closest to you.</p>
@@ -410,30 +577,69 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
   </div>
 </div></section>
 
-<section class="section section-warm"><div class="wrap"><div class="split">
-  <div><p class="eyebrow">Explore our solutions</p><h2>Insurance and financial solutions for every need</h2><p class="lead" style="font-size:1.05rem">The covers that protect an enterprise are the ones people understand least. We start by explaining them.</p><p><a class="textlink" href="/insurance-solutions/">Browse all insurance solutions</a></p></div>
-  <div>${indexList(featured)}</div>
-</div></div></section>
 
-<section class="section"><div class="wrap">
-  <div class="section-head"><p class="eyebrow">Popular solutions</p><h2>Explore insurance and financial solutions</h2><p class="lead">Practical options for everyday needs, family protection and Kenyan businesses.</p></div>
-  <div class="solution-cards">
-    <a class="solution-card" href="/motor-insurance-kenya/"><h3>Motor Insurance</h3><p>Private cars, commercial vehicles, fleets, PSV and taxi cover.</p></a>
-    <a class="solution-card" href="/medical-insurance-kenya/"><h3>Medical Insurance</h3><p>Individual, family, group and employer medical solutions.</p></a>
-    <a class="solution-card" href="/financial-products/"><h3>Life &amp; Wealth Solutions</h3><p>Life protection, money market funds, savings, education and retirement planning options.</p></a>
-    <a class="solution-card" href="/marine-insurance-kenya/"><h3>Marine Cargo &amp; Digital Certificates</h3><p>Support for Kenyan importers arranging cargo cover and digital marine certificates.</p></a>
+
+<section class="section popular-covers-section chestnut-solutions"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Our insurance solutions</p><h2>Insurance for the way you live and work in Kenya</h2><p class="lead">Compare cover from Kenyan insurers with an advisor who explains the terms and stays with you at claim time.</p></div>
+  <div class="solution-featured">
+    <a class="solution-feature" href="/motor-insurance-kenya/"><img src="/images/site/motor.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async"><div class="solution-feature-content"><span class="solution-icon" aria-hidden="true">🚘</span><div><h3>Motor Insurance</h3><p>Private, commercial, PSV and fleet cover.</p><span class="solution-link">Explore cover <span aria-hidden="true">→</span></span></div></div></a>
+    <a class="solution-feature" href="/medical-insurance-kenya/"><img src="/images/site/medical.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async"><div class="solution-feature-content"><span class="solution-icon" aria-hidden="true">♡</span><div><h3>Medical Insurance</h3><p>Individual, family and group cover for hospital and outpatient care.</p><span class="solution-link">Explore cover <span aria-hidden="true">→</span></span></div></div></a>
+    <a class="solution-feature" href="/business-insurance-kenya/"><img src="/images/site/business.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async"><div class="solution-feature-content"><span class="solution-icon" aria-hidden="true">▦</span><div><h3>Business Insurance</h3><p>Property, liability, equipment, stock and people in one programme.</p><span class="solution-link">Explore cover <span aria-hidden="true">→</span></span></div></div></a>
+  </div>
+  <div class="solution-groups">
+    <div class="solution-group"><h3>For employers and businesses</h3><div class="solution-link-grid">
+      <a href="/wiba-insurance-kenya/"><span class="sg-icon">⌂</span><span><strong>WIBA</strong><small>Statutory work injury cover for employees.</small></span><b aria-hidden="true">›</b></a>
+      <a href="/medical-insurance-kenya/group/"><span class="sg-icon">♧</span><span><strong>Group Medical &amp; Life</strong><small>Staff benefits for employers.</small></span><b aria-hidden="true">›</b></a>
+      <a href="/contractors-all-risks-insurance-kenya/"><span class="sg-icon">⚒</span><span><strong>Contractors All Risks</strong><small>Construction projects and third parties.</small></span><b aria-hidden="true">›</b></a>
+      <a href="/marine-insurance-kenya/"><span class="sg-icon">≋</span><span><strong>Marine Cargo</strong><small>Import cover for sea, air and road.</small></span><b aria-hidden="true">›</b></a>
+      <a href="/professional-indemnity-insurance-kenya/"><span class="sg-icon">▤</span><span><strong>Professional Indemnity &amp; Cyber</strong><small>Professional errors and digital risks.</small></span><b aria-hidden="true">›</b></a>
+      <a href="/business-property-insurance/"><span class="sg-icon">⌂</span><span><strong>AirBnB Package</strong><small>Cover for short-stay rental properties.</small></span><b aria-hidden="true">›</b></a>
+    </div></div>
+    <div class="solution-group"><h3>For individuals and families</h3><div class="solution-link-grid">
+      <a href="/travel-insurance-kenya/"><span class="sg-icon">✈</span><span><strong>Travel Insurance</strong><small>Medical, trip and baggage cover.</small></span><b aria-hidden="true">›</b></a>
+      <a href="/home-insurance-kenya/"><span class="sg-icon">⌂</span><span><strong>Home Insurance</strong><small>Your house, contents and valuables.</small></span><b aria-hidden="true">›</b></a>
+      <a href="/medical-insurance-kenya/"><span class="sg-icon">＋</span><span><strong>Medical Insurance</strong><small>Health cover for you and your family.</small></span><b aria-hidden="true">›</b></a>
+      <a href="/group-life-insurance-kenya/"><span class="sg-icon">♧</span><span><strong>Life Insurance</strong><small>Financial protection for your family.</small></span><b aria-hidden="true">›</b></a>
+      <a href="/money-market-funds-kenya/"><span class="sg-icon">◉</span><span><strong>Money Market Funds</strong><small>Investment and savings opportunities.</small></span><b aria-hidden="true">›</b></a>
+      <a href="/pension-and-retirement-planning-kenya/"><span class="sg-icon">⌛</span><span><strong>Pensions &amp; Annuities</strong><small>Prepare for retirement and future income.</small></span><b aria-hidden="true">›</b></a>
+    </div></div>
   </div>
 </div></section>
 
-<section class="section"><div class="wrap">
-  <div class="section-head"><p class="eyebrow">Our approach</p><h2>Better advice than a comparison site. A better experience than a brochure.</h2></div>
-  <div class="principles">
-    <div><h3>Explained plainly</h3><p>What is covered, what is not, and what to check in the wording. If a clause matters, we say so before you buy.</p></div>
-    <div><h3>Advice before price</h3><p>The cheapest premium is not always the cheapest outcome. We look at limits, excesses and conditions alongside cost.</p></div>
-    <div><h3>Support when it counts</h3><p>Renewals, changes and claims need attention too. We stay involved after the policy is issued.</p></div>
-  </div></div></section>
+<section class="section partners-section"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Our Insurance Partners</p><h2>We Work With Kenya's Established Insurance Companies</h2><p class="lead">We are an independent insurance agency, so we are geared towards serving the interests of our clients.</p><p>We partner with established insurance companies in Kenya, including Britam, CIC Insurance, Old Mutual, and others. Through these partnerships, we compare premiums and coverage, help you identify suitable options, and support you throughout the insurance process, including claims.</p><p><strong>You get access to trustworthy insurers, competitive options, and professional guidance throughout your insurance journey.</strong></p></div>
+  <div class="partners-carousel" aria-label="Insurance partner logos">
+    <div class="partners-track">
+      <div class="partner-logo"><img src="/images/partners/apa.png" alt="APA Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/old-mutual.png" alt="Old Mutual" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/cic.png" alt="CIC Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/britam.png" alt="Britam" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/icea-lion.jpg" alt="ICEA Lion" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/first-assurance.png" alt="First Assurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/ga-insurance.png" alt="GA Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/jubilee.webp" alt="Jubilee Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/fidelity.webp" alt="Fidelity Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/aar.png" alt="AAR Insurance" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo"><img src="/images/partners/sanlam-allianz.png" alt="Sanlam Allianz" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/apa.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/old-mutual.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/cic.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/britam.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/icea-lion.jpg" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/first-assurance.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/ga-insurance.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/jubilee.webp" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/fidelity.webp" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/aar.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+      <div class="partner-logo" aria-hidden="true"><img src="/images/partners/sanlam-allianz.png" alt="" width="190" height="105" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+</div></section>
 
-<section class="section section-dark"><div class="wrap"><div class="split">
+
+
+
+<section class="section section-dark advisory-services-band" style="background-color:#006C67 !important;"><div class="wrap"><div class="split">
   <div><p class="eyebrow">Advisory services</p><h2>Useful services for HR, Procurement, Finance and Admin teams</h2><p style="color:rgba(255,255,255,.85)">Ways we help you get more from your Insurance Program.</p></div>
   <div class="adv">
     <a href="/insurance-portfolio-review/"><strong>Insurance portfolio review</strong><p>Find gaps, overlaps and outdated values before renewal.</p></a>
@@ -442,29 +648,36 @@ emit('/404.html', layout({ path: '/404/', title: 'Page not found | Chestnut Insu
     <a href="/insurance-tender-support/"><strong>Tender and RFQ support</strong><p>Meet the insurance requirements of your next bid or contract.</p></a>
   </div></div></div></section>
 
-<section class="section"><div class="wrap">
-  <div class="section-head"><p class="eyebrow">How it works</p><h2>From first question to cover in four steps</h2></div>
-  <ol class="steps">
-    <li><h3>Tell us what you do</h3><p>Share your business, family or project details. A short form or a call is enough.</p></li>
-    <li><h3>We assess the risks</h3><p>We identify the covers that matter and what insurers will need to know.</p></li>
-    <li><h3>You see your options</h3><p>We approach suitable insurers and explain terms, limits and exclusions plainly.</p></li>
-    <li><h3>You decide, we support</h3><p>You choose. We help with documents, renewals and claims.</p></li>
-  </ol></div></section>
 
-<section class="section section-warm"><div class="wrap"><div class="split">
-  <div><p class="eyebrow">For you and your family</p><h2>Personal cover without the jargon</h2></div>
-  <div>${indexList(['/motor-insurance-kenya/', '/medical-insurance-kenya/', '/travel-insurance-kenya/', '/home-insurance-kenya/', '/personal-accident-insurance-kenya/'])}<p style="margin-top:var(--s4)" class="form-note">Savings and pensions are financial products, not insurance. See <a href="/financial-products/">Financial Products</a>.</p></div>
-</div></div></section>
 
-<section class="section"><div class="wrap"><div class="split">
-  <div><p class="eyebrow">Guides</p><h2>Practical reading for Kenyan businesses</h2><p><a class="textlink" href="/insurance-guides/">All guides</a></p></div>
-  <div>${indexList(latest, (p) => guides.find((g) => g.path === p).desc)}</div>
-</div></div></section>
 
-<section class="section section-warm"><div class="wrap"><div class="split">
+
+
+<section class="section testimonials-section"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Client experience</p><h2>What working with Chestnut should feel like</h2><p class="lead">Insurance advice built around clarity, responsiveness and practical support.</p></div>
+  <div class="testimonial-carousel" aria-roledescription="carousel" aria-label="Client experience">
+    <div class="testimonial-slides">
+      <article class="testimonial-card testimonial-slide is-active"><span class="testimonial-mark" aria-hidden="true">“</span><h3>Clear, straightforward advice</h3><p>Understand the cover, the limits, the exclusions and what your options actually mean, without jargon.</p><span class="testimonial-source">Clarity at every step</span></article>
+      <article class="testimonial-card testimonial-slide"><span class="testimonial-mark" aria-hidden="true">“</span><h3>Support that stays with you</h3><p>From quotation and onboarding to renewal questions and claims follow-up, know where to turn for help.</p><span class="testimonial-source">Practical support</span></article>
+      <article class="testimonial-card testimonial-slide"><span class="testimonial-mark" aria-hidden="true">“</span><h3>Options, not pressure</h3><p>Compare suitable insurance options and make an informed decision based on your needs and budget.</p><span class="testimonial-source">Your decision comes first</span></article>
+      <article class="testimonial-card testimonial-slide"><span class="testimonial-mark" aria-hidden="true">“</span><h3>Advice that understands Kenya</h3><p>Recommendations shaped around local business realities, contracts, operations and the risks you face.</p><span class="testimonial-source">Local context</span></article>
+      <article class="testimonial-card testimonial-slide"><span class="testimonial-mark" aria-hidden="true">“</span><h3>Renewals made easier</h3><p>Review your programme before renewal, identify gaps and prepare the information insurers need.</p><span class="testimonial-source">A more organised renewal</span></article>
+    </div>
+    <div class="testimonial-controls"><button class="testimonial-prev" type="button" aria-label="Previous slide">‹</button><div class="testimonial-dots" role="group" aria-label="Choose slide"><button type="button" class="is-active" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button><button type="button" aria-label="Slide 4"></button><button type="button" aria-label="Slide 5"></button></div><button class="testimonial-next" type="button" aria-label="Next slide">›</button></div>
+  </div>
+</div></section>
+<script>document.addEventListener('DOMContentLoaded',()=>{const root=document.querySelector('.testimonial-carousel');if(!root)return;const slides=[...root.querySelectorAll('.testimonial-slide')],dots=[...root.querySelectorAll('.testimonial-dots button')];let i=0,timer;function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),7000)}function show(n){i=(n+slides.length)%slides.length;slides.forEach((s,k)=>{s.classList.toggle('is-active',k===i);s.setAttribute('aria-hidden',k===i?'false':'true')});dots.forEach((d,k)=>d.classList.toggle('is-active',k===i));restart()}root.querySelector('.testimonial-prev').addEventListener('click',()=>show(i-1));root.querySelector('.testimonial-next').addEventListener('click',()=>show(i+1));dots.forEach((d,k)=>d.addEventListener('click',()=>show(k)));root.addEventListener('mouseenter',()=>clearInterval(timer));root.addEventListener('mouseleave',restart);show(0);});</script>
+
+<section class="section section-warm homepage-questions" id="homepage-questions"><div class="wrap"><div class="split">
   <div><p class="eyebrow">Questions</p><h2>Common questions</h2></div>
   <div>${faqHtml(faqs)}</div>
 </div></div></section>
+<section class="section homepage-blog" id="blog-preview"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Our Blog</p><h2>Insurance insights for Kenyan businesses, professionals and households</h2><p class="lead">Practical guides to help you understand insurance and make informed decisions.</p><p><a class="textlink" href="/insurance-guides/">Explore all articles</a></p></div>
+  <div class="home-blog-grid">
+    ${latest.slice(0,3).map((p) => { const g=guides.find((g) => g.path === p); const imageFor=(category)=>category === "Motor" ? "/images/site/motor.jpg" : category === "Employers" ? "/images/site/business.jpg" : category === "Professionals" ? "/images/site/individuals.jpg" : category === "Marine" ? "/images/site/marine.jpg" : category === "Medical" ? "/images/site/medical.jpg" : category === "Travel" ? "/images/site/travel.jpg" : category === "Claims" ? "/images/site/claims.jpg" : category === "SMEs" ? "/images/site/business.jpg" : "/images/site/wealth.jpg"; return `<article class="home-blog-card"><a class="home-blog-image" href="${g.path}"><img src="${imageFor(g.category)}" alt="" width="1200" height="675" loading="lazy" decoding="async"><span class="blog-category">${esc(g.category)}</span></a><div class="home-blog-body"><h3><a href="${g.path}">${esc(g.h1)}</a></h3><p>${esc(g.desc)}</p><a class="blog-read" href="${g.path}">Read article <span aria-hidden="true">→</span></a></div></article>`; }).join("")} 
+  </div>
+</div></section>
 ${ctaBand()}`;
   emit('/', layout({
     path: '/', title: 'Chestnut Insurance Agency Kenya | Insurance Advice & Protection',
@@ -474,7 +687,7 @@ ${ctaBand()}`;
 }
 
 // ---------------------------------------------------------------- redirects + migration doc
-const redirectLines = [];
+const redirectMap = new Map();
 const rows = [];
 for (const [old, target, fallback, note] of legacy) {
   let dest = null, status = '';
@@ -482,20 +695,21 @@ for (const [old, target, fallback, note] of legacy) {
   if (registry.has(target)) { dest = target; status = 'OK'; }
   else if (fallback && registry.has(fallback)) { dest = fallback; status = `INTERIM (preferred ${target} not built)`; }
   else status = `UNRESOLVED (no page for ${target})`;
-  if (dest) redirectLines.push(`${old} ${dest} 301`, `${old}/ ${dest} 301`);
+  if (dest) { const base = old.replace(/\/+$/, ''); redirectMap.set(base, dest); redirectMap.set(`${base}/`, dest); }
   rows.push([old, dest || '-', status, note]);
 }
+const redirectLines = [...redirectMap.entries()].map(([from, to]) => `${from} ${to} 301`);
 
 // ---------------------------------------------------------------- write dist
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
-for (const f of fs.readdirSync('public')) fs.copyFileSync(path.join('public', f), path.join(DIST, f));
+for (const f of fs.readdirSync('public')) { const src=path.join('public', f), dest=path.join(DIST, f); if (fs.statSync(src).isDirectory()) fs.cpSync(src, dest, {recursive:true}); else fs.copyFileSync(src, dest); }
 for (const pg of pages) {
   const file = pg.path.endsWith('.html') ? path.join(DIST, pg.path) : path.join(DIST, pg.path, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, pg.html);
 }
-const indexable = pages.filter((p) => !p.noindex).map((p) => p.path).sort();
+const indexable = [...pages.filter((p) => !p.noindex).map((p) => p.path), '/motor-insurance-calculator/'].sort();
 const today = site.published;
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `  <url><loc>${abs(p)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
